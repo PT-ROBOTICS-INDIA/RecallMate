@@ -1,0 +1,58 @@
+# RecallMate — Progress Log
+
+Builder: Pratishtha Tripathi
+Project: RecallMate — Study Focus & Recall Coach
+
+## Day 1 — December 8, 2026
+
+Today I set up the base of my project.
+
+I confirmed my Python installation and it reported Python 3.15.0.
+I created my project folder at C:\Users\prati\Documents\RecallMate.
+I ran `python -m venv venv` to create a virtual environment, because I want RecallMate's packages separate from the rest of my laptop.
+
+Activating it failed at first with the PowerShell "running scripts is disabled" error. I fixed it by setting the execution policy for the current process only, so nothing on my system changed permanently.
+After that, `.\venv\Scripts\Activate.ps1` worked and I could see (venv) in my prompt.
+
+I then started installing Streamlit with `pip install streamlit`.
+The install kept breaking with a NewConnectionError while reaching PyPI.
+I checked whether a proxy was interfering and found none. I also ran `python -m pip config debug` and saw some `false` values, which I later understood are normal configuration values and not failures.
+I have not installed Streamlit yet. This is where Day 1 ended.
+
+### Where I am
+Environment is ready. Package installation is blocked by a network issue.
+My next action is to retry the install with a longer timeout.
+
+## Day 2 — December 10, 2026
+
+Today I stopped coding for a while and looked at how I was documenting the project. I realised I had been mixing two different things: real errors, and normal progress. I decided to separate them. `error_log.md` will only hold actual errors, their cause and their fix. `progress_log.md` will hold what I built and what I decided.
+
+### Setting up the environment
+Streamlit finally installed. The earlier NewConnectionError did not repeat, so it was probably a temporary network problem. But I noticed the prompt had no (venv), and the Scripts path pointed to my global Python. So I reactivated the venv and reinstalled Streamlit inside it. `pip show streamlit` confirmed the Location is my project's venv. pip showed a notice about a newer version, and I decided not to upgrade in the middle of this step.
+
+### Getting the app on screen
+Today the project finally had a face. I wrote app.py with a title and one line of text, then ran streamlit run app.py. A Windows Firewall prompt asked about networks, and I allowed only private because the app only needs to run on my laptop. When the browser opened, I saw "RecallMate" and "Study Focus & Recall Coach" on the screen.
+
+### Building the timer
+Then the page started responding to me. I added a "Start a focus session" button, and a line appeared below it. No timer ran yet, but for the first time the app reacted to something I did. I built a real countdown next and tested it with one minute before changing it to 25 * 60. The first timer could count down but not stop, so I changed the code to remember when the session should end. I tested Stop, then Start again, and it began fresh. I also set the timer to five seconds once to see the finish message, then changed it back.
+
+### Saving reflections
+Once the timer felt solid, I built the recall part. When a session ends, the app now asks what I studied and saves the note under "Past reflections". My first attempt had a bug: the completion message showed but the writing box never did, because I had tied the box to the countdown logic. After I moved it outside and relied on a completed flag, it appeared. Then I saved reflections into reflections.json so they wouldn't vanish on refresh, and confirmed the note survived a full page reload.
+
+### Recall practice
+Next I wanted the app to actually make me recall something. I added a "Recall practice" button that picks a saved reflection at random and asks me to explain it from memory. Then I added a box to write my answer and a "Save recall answer" button, storing each answer in recall_answers.json. Getting the confirmation to show took several tries, which became Error 5 in my error log. Putting the box and button inside a form finally fixed it.
+
+### Fixing what refresh hid
+Once the recall answers were saving, I refreshed to check they would stay, and at first they didn't—the screen fell back to the bare button. But the answer was safely in recall_answers.json; I had just never written anything to display it. I added a "Past recall answers" section, and a refresh now keeps everything in place. This became Error 6 in my error log. What stayed with me is that saving and showing after a refresh are two separate steps, and a success message only proves the first one happened.
+
+### Adding dates to recall answers
+
+I wanted to know when I wrote each answer, so I added the date and time to new entries in "Past recall answers". Older answers don't have a saved date, so I show "earlier" instead of guessing. I saved a new answer, refreshed the page, and checked that its date and time were still visible.
+
+### Deleting old recall answers
+
+My recall list was growing and I had no way to remove an answer I no longer needed. I added a delete button under each saved answer. Deleting one removes it from the list and rewrites recall_answers.json straight away, so it doesn't come back after a refresh. I tested it by deleting an answer and reloading the page, and it stayed gone.
+
+### Where I stopped
+
+Today ended with the recall feature holding real data: answers save with a date, show after a refresh, and can be deleted. My next step is to add a self-rating (Again, Hard, Good, Easy) to each answer so I can see which topics I keep forgetting. I haven't tested that yet—it's the first thing I'll do next time.

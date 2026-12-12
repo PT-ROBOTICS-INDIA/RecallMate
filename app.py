@@ -1,0 +1,130 @@
+import json
+import random
+import time
+import streamlit as st
+
+st.title("RecallMate")
+st.write("Study Focus & Recall Coach")
+
+# I save reflections in a real file so they survive a refresh or a restart, not just the session.
+DATA_FILE = "reflections.json"
+# I keep recall answers in their own file so they don't get mixed up with my study reflections.
+RECALL_FILE = "recall_answers.json"
+
+# If the file doesn't exist yet or is empty, I just start with an empty list instead of crashing.
+def load_reflections():
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def load_recalls():
+    try:
+        with open(RECALL_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+# I need the app to remember whether a session is running, because Streamlit rebuilds the page on every click and forgets everything.
+if "end_time" not in st.session_state:
+    st.session_state.end_time = None
+if "running" not in st.session_state:
+    st.session_state.running = False
+# I added a separate completed flag because finishing a session is different from just stopping it.
+if "completed" not in st.session_state:
+    st.session_state.completed = False
+# On first load I read old reflections from the file, so nothing is lost.
+if "reflections" not in st.session_state:
+    st.session_state.reflections = load_reflections()
+# I keep the topic I'm currently trying to recall here, so it doesn't change on every click.
+if "current_topic" not in st.session_state:
+    st.session_state.current_topic = None
+# I load my past recall answers too, so they build up over time.
+if "recalls" not in st.session_state:
+    st.session_state.recalls = load_recalls()
+
+# Start and Stop felt equal to me, so I put them side by side instead of stacked.
+col1, col2 = st.columns(2)
+
+if col1.button("Start focus session"):
+    # I store the exact moment the session should end, not the seconds left, because a fixed end time survives refreshes.
+    st.session_state.end_time = time.time() + 25 * 60
+    st.session_state.running = True
+    st.session_state.completed = False
+    st.rerun()
+
+if col2.button("Stop"):
+    # Stopping should fully clear the session, not just pause it, so the next Start begins fresh.
+    st.session_state.running = False
+    st.session_state.end_time = None
+    st.session_state.completed = False
+    st.rerun()
+
+if st.session_state.running and st.session_state.end_time:
+    remaining = int(st.session_state.end_time - time.time())
+    if remaining > 0:
+        mins, secs = divmod(remaining, 60)
+        st.write(f"{mins:02d}:{secs:02d}")
+        # I let go of control for one second, then rerun, because that tiny pause is what keeps the Stop button alive during a session.
+        time.sleep(1)
+        st.rerun()
+    else:
+        # My first version wrote the message inside this block and the reflection box never showed, so now I only set a flag here.
+        st.session_state.running = False
+        st.session_state.completed = True
+
+# The reflection box lives outside the countdown so it shows reliably once a session is done.
+if st.session_state.completed:
+    st.success("Session complete. Take a short break.")
+    note = st.text_area("What did you study in this session?")
+    if st.button("Save reflection"):
+        if note.strip():
+            st.session_state.reflections.append(note.strip())
+            # I write the whole list back to the file each time, so the newest note is kept on disk.
+            with open(DATA_FILE, "w", encoding="utf-8") as f:
+                json.dump(st.session_state.reflections, f)
+            st.session_state.completed = False
+            st.rerun()
+
+# I can see everything I have written so far, so I can go back and test myself later.
+if st.session_state.reflections:
+    st.write("Past reflections")
+    for item in st.session_state.reflections:
+        st.write(f"- {item}")
+
+# Recall practice picks one saved topic and asks me to explain it from memory.
+st.write("Recall practice")
+if st.button("Give me something to recall"):
+    if st.session_state.reflections:
+        st.session_state.current_topic = random.choice(st.session_state.reflections)
+if st.session_state.current_topic:
+    st.info(f"Try to explain this from memory: {st.session_state.current_topic}")
+    # I put the box and its button inside a form so they submit together, and the message can show in the same moment.
+    with st.form("recall_form", clear_on_submit=True):
+        recall_answer = st.text_area("Write what you remember about this topic")
+        submitted = st.form_submit_button("Save recall answer")
+    if submitted:
+        if recall_answer.strip():
+            st.session_state.recalls.append({
+                "topic": st.session_state.current_topic,
+                "answer": recall_answer.strip(),
+                "date": time.strftime("%d %b %Y, %I:%M %p")
+            })
+            # I save the whole recall list to its own file each time, so no answer is lost.
+            with open(RECALL_FILE, "w", encoding="utf-8") as f:
+                json.dump(st.session_state.recalls, f)
+            st.success("Saved your recall answer.")
+
+# I show my saved recall answers too, so after a refresh I can see everything I have written before.
+if st.session_state.recalls:
+    st.write("Past recall answers")
+    for i, entry in enumerate(st.session_state.recalls):
+        st.write(f"- {entry['topic']}  ({entry.get('date', 'earlier')})")
+        st.write(entry['answer'])
+        # Each answer gets its own delete button, and the key keeps every button separate.
+        if st.button("Delete this answer", key=f"delete_{i}"):
+            st.session_state.recalls.pop(i)
+            with open(RECALL_FILE, "w", encoding="utf-8") as f:
+                json.dump(st.session_state.recalls, f)
+            st.rerun()
