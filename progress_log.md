@@ -84,3 +84,15 @@ Today I picked up the step I had paused on. After I write a recall answer, the a
 My first version used a row of radio options inside a form. It looked fine, but every answer was saved as "Again" no matter what I picked, because the form reset the choice to the first option the moment I submitted. I could see the wrong rating in the list and in the file, which is how I caught it. I replaced the radio with four separate buttons, one for each rating, so the value I click is the value that gets saved.
 
 Now each answer carries its rating, and older answers that were saved before this show "not rated" instead of a fake one.
+
+### Making the repo understandable
+
+The app worked, but anyone opening the repo would only see files and no idea what
+the project was. I added two things: a requirements.txt so the app can be installed
+with one command, and a README that explains what RecallMate does, why I built it
+for my sister and me, and how to run it.
+
+I wrote the README in my own words and kept it honest. Under "Project status", the
+weak-topics feature is listed as next, not done, because it is not built yet. The
+README also points to my progress and error logs, so the work behind it is visible
+and not just the finished result.

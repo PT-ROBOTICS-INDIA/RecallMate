@@ -1,0 +1,60 @@
+# RecallMate
+
+A simple study tool that helps me recall what I learn, built with Python and Streamlit.
+
+## What it does
+
+- I open the app and write what I remember about a topic, in my own words.
+- After I write, I rate how well I recalled it: Again, Hard, Good, or Easy.
+- Each answer is saved with its topic, date, and rating in `recall_answers.json`.
+- A "Past recall answers" section shows everything I have saved so far, newest on top.
+- Answers saved before the rating feature existed show "not rated" instead of a fake score.
+
+## Why I built it
+
+I tutor my younger sister, who is in class 11. While teaching her, I noticed the same thing in both of us: we would read a chapter, feel like we knew it, and then blank out when someone asked us to explain it. Rereading was not fixing it.
+
+So I built RecallMate around one rule: write the answer from memory first, then rate how well it went. The rating is the part that matters to me, because it tells me and my sister which topics we only think we know.
+
+## How I approached it
+
+I did not start with code. I started by watching what actually went wrong when my sister and I studied. We were not lazy, and we were not short of notes. We were rereading, and rereading was making us feel prepared without making us prepared.
+
+So I wrote down the real problem first: we needed to test ourselves from memory, and we needed a way to see which topics we were only pretending to know.
+
+Then I built the smallest version that could test that idea, and I kept fixing it as I went. When every rating saved as "Again", I did not guess. I looked at the saved file, saw the wrong value, traced it to the form resetting itself, and replaced it with separate buttons. My error log has every one of these, including the ones I caused myself.
+
+I had never built anything with Python or Streamlit before this. I learned both while building, one small step at a time, and I pushed each working piece to GitHub as I finished it.
+
+## How to run it
+
+1. Clone the repo.
+2. Create and turn on a virtual environment.
+3. Install the requirements.
+4. Start the app.
+
+```bash
+git clone [https://github.com/PT-ROBOTICS-INDIA/RecallMate.git](https://github.com/PT-ROBOTICS-INDIA/RecallMate.git)
+cd RecallMate
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+After that, the app opens in the browser at `http://localhost:8501`.
+
+## Project status
+
+Working: writing answers, rating them, and viewing past answers.
+Next: using the ratings to point out my weakest topics, so my sister and I can spend our time on the chapters we actually forget.
+
+## Files
+
+- `app.py` — the Streamlit app.
+- `recall_answers.json` — where my saved answers live.
+- `requirements.txt` — what the app needs to run.
+- `progress_log.md` — what I built, day by day.
+- `error_log.md` — the real errors I hit and how I fixed them.
+
+## A note on how this was built
+
+I kept two logs while building this. `progress_log.md` records what I finished each day and why I chose the next step. `error_log.md` records the real errors I hit, what caused them, and how I fixed them. I kept them because I wanted an honest record of the work, mistakes included, rather than only the finished result.
