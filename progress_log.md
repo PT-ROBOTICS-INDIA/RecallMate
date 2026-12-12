@@ -87,29 +87,22 @@ Now each answer carries its rating, and older answers that were saved before thi
 
 ### Making the repo understandable
 
-The app worked, but anyone opening the repo would only see files and no idea what
-the project was. I added two things: a requirements.txt so the app can be installed
-with one command, and a README that explains what RecallMate does, why I built it
+The app worked, but anyone opening the repo would only see files and no idea what the project was. I added two things: a requirements.txt so the app can be installed with one command, and a README that explains what RecallMate does, why I built it
 for my sister and me, and how to run it.
 
-I wrote the README in my own words and kept it honest. Under "Project status", the
-weak-topics feature is listed as next, not done, because it is not built yet. The
-README also points to my progress and error logs, so the work behind it is visible
+I wrote the README in my own words and kept it honest. Under "Project status", the weak-topics feature is listed as next, not done, because it is not built yet. The README also points to my progress and error logs, so the work behind it is visible
 and not just the finished result.
 
 ### Finding my weakest topics
 
-The last piece was using the ratings, not just storing them. I added a "Weakest
-topics" section that reads every saved answer, counts how often each topic got
-Again, Hard, Good, or Easy, and lists the weakest ones first.
+The last piece was using the ratings, not just storing them. I added a "Weakest topics" section that reads every saved answer, counts how often each topic got Again, Hard, Good, or Easy, and lists the weakest ones first.
 
-I gave "Again" double weight and "Hard" single weight, because forgetting
-completely is worse than struggling. Topics rated only Good or Easy do not show
-up at all.
+I gave "Again" double weight and "Hard" single weight, because forgetting completely is worse than struggling. Topics rated only Good or Easy do not show up at all.
 
-I tested it with my saved "persistence test" topic. I rated it Again, and it
-appeared at the top with Again: 1. Then I rated it Easy, and the weak count did
-not change, which showed that only the weak ratings are being counted.
+I tested it with my saved "persistence test" topic. I rated it Again, and it appeared at the top with Again: 1. Then I rated it Easy, and the weak count did not change, which showed that only the weak ratings are being counted.
 
-This closes the plan I wrote on Day 2: note what I studied, then test myself,
-then see what I keep forgetting.
+This closes the plan I wrote on Day 2: note what I studied, then test myself, then see what I keep forgetting.
+
+### Keeping personal data out of the repo
+
+After the weakest topics section worked, I noticed that recall_answers.json and reflections.json would soon be pushed to GitHub too. Both hold my realmanswers and notes. I added them to .gitignore so they stay on my laptop and never go into the public repo. The app still works because these files are created again when I save something.
