@@ -1,7 +1,6 @@
 # RecallMate — Error Log
 
-I keep this file for real errors only. Normal progress goes in
-progress_log.md.
+I keep this file for real errors only. Normal progress goes in progress_log.md.
 
 ## Error 1 — PowerShell blocked my activation script
 
@@ -12,19 +11,15 @@ What I saw:
 "running scripts is disabled on this system"
 
 Why it happened:
-PowerShell's execution policy was set to Restricted, so it refused to
-run Activate.ps1 even though the file was fine.
+PowerShell's execution policy was set to Restricted, so it refused to run Activate.ps1 even though the file was fine.
 
 What I did:
 I ran `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
-I chose the Process scope on purpose, because it applies only to that
-one terminal window and does not loosen security for my whole laptop.
+I chose the Process scope on purpose, because it applies only to that one terminal window and does not loosen security for my whole laptop.
 Then I activated the environment again and it worked. [680]
 
 Status: Fixed.
-What I learned: The error was about PowerShell's policy, not about
-Python or my virtual environment. Reading the exact message saved me
-from reinstalling Python for no reason.
+What I learned: The error was about PowerShell's policy, not about Python or my virtual environment. Reading the exact message saved me from reinstalling Python for no reason.
 
 ## Error 2 — pip could not reach PyPI
 
@@ -35,8 +30,7 @@ What I saw:
 "Retrying after connection broken by NewConnectionError"
 
 Why it happened:
-pip could not open a connection to the package server. This is a network
-level problem, not a problem with Streamlit itself.
+pip could not open a connection to the package server. This is a network level problem, not a problem with Streamlit itself.
 
 What I tried:
 - Ran the install again, in case the connection failure was temporary.
@@ -54,8 +48,7 @@ The real cause can sit outside the code entirely, in the network layer.
 Copy the exact error text before searching for a fix.
 Change one thing at a time, so I know what actually solved it.
 Write the cause down, not just the command that fixed it.
-Update: The error did not repeat on December 10. Cause not confirmed,
-likely a temporary network problem.
+Update: The error did not repeat on December 10. Cause not confirmed, likely a temporary network problem.
 
 ## Error 3 — Streamlit installed outside my virtual environment
 
@@ -63,21 +56,16 @@ Date: December 10, 2026
 Where: pip install streamlit --timeout 60
 
 What I saw:
-The install said it succeeded, but my prompt had no (venv) in front
-of it. The PATH warning pointed to my global Python Scripts folder.
+The install said it succeeded, but my prompt had no (venv) in front of it. The PATH warning pointed to my global Python Scripts folder.
 
 Why it happened:
-I ran pip without activating the venv in this terminal session. The
-activation I did earlier did not carry over.
+I ran pip without activating the venv in this terminal session. The activation I did earlier did not carry over.
 
 What I am doing:
 Activating the venv again and reinstalling Streamlit inside it.
-Result: Activated the venv, reinstalled Streamlit, and ran pip show
-streamlit. The Location points to RecallMate\venv\Lib\site-packages,
-so it is now inside the project environment.
+Result: Activated the venv, reinstalled Streamlit, and ran pip show streamlit. The Location points to  RecallMate\venv\Lib\site-packages, so it is now inside the project environment.
 Status: Fixed.
-What I learned: A successful install does not tell me where the
-package went. I check for (venv) before every pip command.
+What I learned: A successful install does not tell me where the package went. I check for (venv) before every pip command.
 
 ### Error 4: Reflection box never appeared after a session ended
 
@@ -113,3 +101,38 @@ Status: Fixed. After switching to a form, the green "Saved your recall answer." 
 
 **Status:** Fixed
 
+## Error 7 — GitHub rejected my first push because of my email
+
+Date: December 13, 2026
+Where: My first `git push` to GitHub
+
+What I saw:
+GitHub refused the push with error GH007. The message said the push would expose a private email address.
+
+Why it happened:
+The email saved in my Git config was my real Gmail address, and I had "Keep my email addresses private" turned on in my GitHub settings.
+GitHub blocks any commit that would reveal that address, so my very first push was stopped before it reached the repository. My commit was fine; the problem was the identity written inside it.
+
+What I did:
+I used the private noreply email GitHub gives me, set it as my Git email, rewrote the author of the commit with an amend, and pushed again.This time it went through.
+
+Status: Fixed.
+What I learned: A commit carries an author email with it, so privacy settings can block a push even when the code is perfect. I should set my Git email once, at the start, instead of fixing it after a failed push.
+
+## Error 8 — A typo left me stuck inside a rebase
+
+Date: December 13, 2026
+Where: Fixing my commit after the GH007 error
+
+What I saw:
+My rebase stopped halfway and would not move forward. When I read the message, I saw I had typed `--ammend` instead of `--amend`. Later I also typed `git rebase continue` without the two dashes, and Git kept showing me the same instructions.
+
+Why it happened:
+Git is strict about spelling and about the `--` before long options.
+A small typo does not always throw a new error; sometimes it just leaves me where I was, which looks like nothing happened.
+
+What I did:
+I stopped trying new commands and ran `git rebase --abort` to get back to a clean state. Then I confirmed my config had the noreply email and ran the amend with the correct spelling. After that, `git log` showed the right email on the commit.
+
+Status: Fixed.
+What I learned: When a command does not seem to do anything, I should read the message above it instead of running another command. And a fix is not proven until I check it, which for me means `git log`.

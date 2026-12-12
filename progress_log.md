@@ -56,3 +56,23 @@ My recall list was growing and I had no way to remove an answer I no longer need
 ### Where I stopped
 
 Today ended with the recall feature holding real data: answers save with a date, show after a refresh, and can be deleted. My next step is to add a self-rating (Again, Hard, Good, Easy) to each answer so I can see which topics I keep forgetting. I haven't tested that yet—it's the first thing I'll do next time.
+
+## Day 3 — December 13, 2026
+
+### Picking up where I stopped
+
+Last time I ended with the recall answers working: they save with a date, show after a refresh, and can be deleted. I had also decided my next step was a self-rating (Again, Hard, Good, Easy) on each answer, so I could see which topics I keep forgetting. I had not started it yet.
+
+Before going back to that, I wanted to put the project somewhere safe. So today I took a detour and put RecallMate on GitHub, and the self-rating is still waiting for me right where I left it.
+
+### Putting RecallMate on GitHub
+
+Today RecallMate left my laptop for the first time. I created a public GitHub repository, connected my project folder to it, and pushed my first commit. Until now the project only lived on my laptop, so seeing it online made it feel more real.
+
+Before committing, I made a `.gitignore` file. My `venv` folder has thousands of files that only matter on my own computer, and I did not want them hiding my real code. I also added `.env` and `secrets.toml` to it, so that if I use an API key later, I cannot upload it by accident.
+
+The push did not work the first time. GitHub rejected it because of my email privacy setting, and then I got stuck in a rebase because of a typo. I wrote both of these in my error log. In the end the commit went through with GitHub's private noreply email.
+
+### Carrying on from here
+
+The GitHub detour is done, so I am going back to the exact spot I paused at. My next step is the self-rating for each recall answer, starting with just the four buttons and saving the choice. Once that saves and survives a refresh, I will use it to spot the topics I keep forgetting.
