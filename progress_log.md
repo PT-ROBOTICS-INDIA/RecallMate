@@ -76,3 +76,11 @@ The push did not work the first time. GitHub rejected it because of my email pri
 ### Carrying on from here
 
 The GitHub detour is done, so I am going back to the exact spot I paused at. My next step is the self-rating for each recall answer, starting with just the four buttons and saving the choice. Once that saves and survives a refresh, I will use it to spot the topics I keep forgetting.
+
+### Adding a self-rating to each answer
+
+Today I picked up the step I had paused on. After I write a recall answer, the app now asks how well I recalled it, and gives me four choices: Again, Hard, Good, and Easy. The rating is saved with the answer in recall_answers.json, and it shows up next to the topic and date in "Past recall answers".
+
+My first version used a row of radio options inside a form. It looked fine, but every answer was saved as "Again" no matter what I picked, because the form reset the choice to the first option the moment I submitted. I could see the wrong rating in the list and in the file, which is how I caught it. I replaced the radio with four separate buttons, one for each rating, so the value I click is the value that gets saved.
+
+Now each answer carries its rating, and older answers that were saved before this show "not rated" instead of a fake one.

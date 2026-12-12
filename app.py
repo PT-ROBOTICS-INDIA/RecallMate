@@ -100,27 +100,29 @@ if st.button("Give me something to recall"):
         st.session_state.current_topic = random.choice(st.session_state.reflections)
 if st.session_state.current_topic:
     st.info(f"Try to explain this from memory: {st.session_state.current_topic}")
-    # I put the box and its button inside a form so they submit together, and the message can show in the same moment.
-    with st.form("recall_form", clear_on_submit=True):
-        recall_answer = st.text_area("Write what you remember about this topic")
-        submitted = st.form_submit_button("Save recall answer")
-    if submitted:
-        if recall_answer.strip():
-            st.session_state.recalls.append({
-                "topic": st.session_state.current_topic,
-                "answer": recall_answer.strip(),
-                "date": time.strftime("%d %b %Y, %I:%M %p")
-            })
-            # I save the whole recall list to its own file each time, so no answer is lost.
-            with open(RECALL_FILE, "w", encoding="utf-8") as f:
-                json.dump(st.session_state.recalls, f)
-            st.success("Saved your recall answer.")
+    recall_answer = st.text_area("Write what you remember about this topic")
+    # I used to have a radio button here, but inside a form it reset to "Again" on submit, so I switched to four buttons instead.
+    st.write("How well did you recall it?")
+    rating_cols = st.columns(4)
+    # Each button saves on the exact click, so the rating I choose is the rating that gets stored.
+    for rating_option, rating_col in zip(["Again", "Hard", "Good", "Easy"], rating_cols):
+        if rating_col.button(rating_option, key=f"rate_{rating_option}"):
+            if recall_answer.strip():
+                st.session_state.recalls.append({
+                    "topic": st.session_state.current_topic,
+                    "answer": recall_answer.strip(),
+                    "rating": rating_option,
+                    "date": time.strftime("%d %b %Y, %I:%M %p")
+                })
+                # I save the whole recall list to its own file each time, so no answer is lost.
+                with open(RECALL_FILE, "w", encoding="utf-8") as f:
+                    json.dump(st.session_state.recalls, f)
+                st.success(f"Saved your recall answer as {rating_option}.")
+   
+           
 
-# I show my saved recall answers too, so after a refresh I can see everything I have written before.
-if st.session_state.recalls:
-    st.write("Past recall answers")
     for i, entry in enumerate(st.session_state.recalls):
-        st.write(f"- {entry['topic']}  ({entry.get('date', 'earlier')})")
+        st.write(f"- {entry['topic']}  ({entry.get('date', 'earlier')})) [{entry.get('rating', 'not rated')}]")
         st.write(entry['answer'])
         # Each answer gets its own delete button, and the key keeps every button separate.
         if st.button("Delete this answer", key=f"delete_{i}"):

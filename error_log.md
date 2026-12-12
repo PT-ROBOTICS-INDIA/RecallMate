@@ -136,3 +136,20 @@ I stopped trying new commands and ran `git rebase --abort` to get back to a clea
 
 Status: Fixed.
 What I learned: When a command does not seem to do anything, I should read the message above it instead of running another command. And a fix is not proven until I check it, which for me means `git log`.
+
+## Error 9 — Every rating saved as "Again"
+
+Date: December 13, 2026
+Where: The self-rating feature on recall answers
+
+What I saw:
+I added four rating choices (Again, Hard, Good, Easy) as radio buttons inside a form. Whatever I picked, the saved answer always showed "Again", both in the list and in recall_answers.json.
+
+Why it happened:
+The radio sat inside a form that clears itself after submit. When I pressed submit, the form reset the radio to its first option before the value was read, so "Again" was saved every time.
+
+What I did:
+I removed the radio and put four separate buttons in a row, one for each rating. Each button saves the answer with its own rating on the click itself, so there is nothing left to reset.
+
+Status: Fixed. I tested "Good" and "Easy" and both saved correctly.
+What I learned: A form that clears on submit can reset a value before I read it. When the saved result and what I chose disagree, the bug is usually in when the value is read, not in the saving.
