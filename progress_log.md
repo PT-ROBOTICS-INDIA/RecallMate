@@ -106,3 +106,15 @@ This closes the plan I wrote on Day 2: note what I studied, then test myself, th
 ### Keeping personal data out of the repo
 
 After the weakest topics section worked, I noticed that recall_answers.json and reflections.json would soon be pushed to GitHub too. Both hold my realmanswers and notes. I added them to .gitignore so they stay on my laptop and never go into the public repo. The app still works because these files are created again when I save something.
+
+### When .gitignore was not enough
+
+Adding the two files to .gitignore felt like the end of it, but it was not.
+A little later I understood my mistake: .gitignore only stops git from tracking a file it is not already tracking. Both files had already been committed and pushed in an earlier commit, so they were still sitting in the repo's history, and the public repo still had them.
+
+I checked this properly before panicking. I ran git log --oneline -- recall_answers.json and it showed the exact commit that had added the file. That confirmed the data was in history, not just on disk.
+
+To fix it I had to rewrite the history, not just add an ignore rule. I used git filter-branch to strip both files out of every commit, then force-pushed so GitHub matched my cleaned copy. The push did not go through at first because I had unstaged changes, and when I stashed them and later tried to pop them back, the stash had been broken by the same rewrite. For a moment I thought I had lost my notes. I recovered them from the backup that filter-branch keeps under refs/original, and put the files back on disk while keeping them untracked.
+
+This whole thing is written out step by step in error_log.md as Error 10.
+What I actually learned is bigger than the fix: .gitignore is not a cleanup tool. It protects files from being added in the future, not files that are already in. And before rewriting history, I should always keep a separate copy of anything personal that I cannot afford to lose.

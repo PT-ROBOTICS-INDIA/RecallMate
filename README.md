@@ -42,11 +42,6 @@ pip install -r requirements.txt
 streamlit run app.py
 After that, the app opens in the browser at `http://localhost:8501`.
 
-## Project status
-
-Working: writing answers, rating them, viewing past answers, and spotting my weakest topics from those ratings.
-Next: as the list of topics grows, I want to make the weakest topics easier to scan at a glance.
-
 ## Files
 
 - `app.py` — the Streamlit app.

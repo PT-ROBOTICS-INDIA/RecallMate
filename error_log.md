@@ -153,3 +153,39 @@ I removed the radio and put four separate buttons in a row, one for each rating.
 
 Status: Fixed. I tested "Good" and "Easy" and both saved correctly.
 What I learned: A form that clears on submit can reset a value before I read it. When the saved result and what I chose disagree, the bug is usually in when the value is read, not in the saving.
+
+## Error 10 — Personal data got into git history
+
+**What happened:** My recall_answers.json and reflections.json had already
+been committed and pushed to GitHub in an earlier commit. When I later
+added them to .gitignore, that only stopped new commits. The files were
+still in the old history and stayed public on GitHub.
+
+**Why .gitignore did not fix it:** .gitignore only ignores files that git
+is not already tracking. A file that is already tracked keeps being
+tracked. To check this, I ran:
+git log --oneline -- recall_answers.json
+and it showed the commit that added it.
+
+**How I fixed it:** I used git filter-branch to remove both files from
+every commit in the history:
+git filter-branch --force --index-filter "git rm --cached --ignore-unmatch recall_answers.json reflections.json" --prune-empty --tag-name-filter cat -- --all
+Then I force-pushed so GitHub matched my cleaned local history:
+git push origin --force --all
+
+**A second mistake inside the fix:** filter-branch refused to run at first
+because I had unstaged changes. I stashed them with git stash, but when I
+later ran git stash pop, it failed with "not a stash-like commit". This is
+because filter-branch with --all also rewrote the stash, breaking it.
+
+**How I recovered my data:** filter-branch keeps a backup of the old
+history under refs/original. I saw it with:
+git for-each-ref refs/original
+Then I restored the exact stashed versions of my files from that backup:
+git checkout 13c28bbc -- recall_answers.json reflections.json
+and removed them from git tracking while keeping them on disk:
+git rm --cached recall_answers.json reflections.json
+
+**What I learned:** .gitignore is not a cleanup tool for files already in
+history. And before rewriting history, keep a separate copy of any personal
+data I care about, because the rewrite can affect things like the stash too.
