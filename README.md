@@ -44,8 +44,8 @@ After that, the app opens in the browser at `http://localhost:8501`.
 
 ## Project status
 
-Working: writing answers, rating them, and viewing past answers.
-Next: using the ratings to point out my weakest topics, so my sister and I can spend our time on the chapters we actually forget.
+Working: writing answers, rating them, viewing past answers, and spotting my weakest topics from those ratings.
+Next: as the list of topics grows, I want to make the weakest topics easier to scan at a glance.
 
 ## Files
 

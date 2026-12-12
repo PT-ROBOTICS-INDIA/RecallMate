@@ -130,3 +130,30 @@ if st.session_state.current_topic:
             with open(RECALL_FILE, "w", encoding="utf-8") as f:
                 json.dump(st.session_state.recalls, f)
             st.rerun()
+# Weakest topics: I use my saved ratings to see which topics I keep forgetting.
+st.write("Weakest topics")
+if st.session_state.recalls:
+    # I count how many times each topic got each rating.
+    weak_counts = {}
+    for entry in st.session_state.recalls:
+        topic = entry["topic"]
+        rating = entry.get("rating", "not rated")
+        if topic not in weak_counts:
+            weak_counts[topic] = {"Again": 0, "Hard": 0, "Good": 0, "Easy": 0}
+        if rating in weak_counts[topic]:
+            weak_counts[topic][rating] += 1
+
+    # "Again" means I forgot it completely, so it counts double. "Hard" counts once.
+    def weakness(score):
+        return score["Again"] * 2 + score["Hard"]
+
+    ranked = sorted(weak_counts.items(), key=lambda item: weakness(item[1]), reverse=True)
+    shown = 0
+    for topic, score in ranked:
+        if weakness(score) > 0:
+            st.write(f"- {topic} — Again: {score['Again']}, Hard: {score['Hard']}")
+            shown += 1
+    if shown == 0:
+        st.write("No weak topics yet. Your ratings are all Good or Easy so far.")
+else:
+    st.write("Rate a few recall answers first, and your weakest topics will show up here.")            

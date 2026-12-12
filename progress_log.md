@@ -96,3 +96,20 @@ I wrote the README in my own words and kept it honest. Under "Project status", t
 weak-topics feature is listed as next, not done, because it is not built yet. The
 README also points to my progress and error logs, so the work behind it is visible
 and not just the finished result.
+
+### Finding my weakest topics
+
+The last piece was using the ratings, not just storing them. I added a "Weakest
+topics" section that reads every saved answer, counts how often each topic got
+Again, Hard, Good, or Easy, and lists the weakest ones first.
+
+I gave "Again" double weight and "Hard" single weight, because forgetting
+completely is worse than struggling. Topics rated only Good or Easy do not show
+up at all.
+
+I tested it with my saved "persistence test" topic. I rated it Again, and it
+appeared at the top with Again: 1. Then I rated it Easy, and the weak count did
+not change, which showed that only the weak ratings are being counted.
+
+This closes the plan I wrote on Day 2: note what I studied, then test myself,
+then see what I keep forgetting.
