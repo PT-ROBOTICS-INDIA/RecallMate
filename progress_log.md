@@ -118,3 +118,21 @@ To fix it I had to rewrite the history, not just add an ignore rule. I used git 
 
 This whole thing is written out step by step in error_log.md as Error 10.
 What I actually learned is bigger than the fix: .gitignore is not a cleanup tool. It protects files from being added in the future, not files that are already in. And before rewriting history, I should always keep a separate copy of anything personal that I cannot afford to lose.
+
+### Putting the ratings to work: a review schedule
+
+After the weakest topics section, my ratings still only described the past. I wanted them to tell me what to do next, so I added a "What to review today" section. It looks at the rating I gave each topic the last time I recalled it and works out when that topic should come back: Again after 1 day, Hard after 2, Good after 4, and Easy after 7. Any topic whose review date has arrived shows up here.
+
+I used the latest rated answer for each topic, so if I recalled the same topic more than once, only the most recent rating decides its next review. I tested it with a demo topic: I rated it Again, and it did not appear today but was set to come back tomorrow, which is exactly what I wanted.
+
+### Always showing past answers
+
+I also tidied the "Past recall answers" section. Before, it only appeared in certain situations and the date printed with an extra closing bracket. Now it always shows, and each answer lists its topic, rating and date cleanly.
+
+### Editing an answer, not just deleting it
+
+The last thing I added was editing. Until now I could delete an answer but not correct it, so a small typo meant losing the whole entry. Each answer now has an Edit button that opens its text in a box, with Save changes and Cancel. There is also a Delete button to remove an answer I no longer want.
+
+I kept it simple: only one answer opens for editing at a time, and every change is written straight back to recall_answers.json so it survives a refresh. I tested all of it myself — editing, saving, cancelling and deleting — and each one behaved correctly.
+
+**Next target:** commit and push this work, then add small automated tests for the review-date and weakest-topic logic, so mistakes get caught by the tests and not only by me clicking around.

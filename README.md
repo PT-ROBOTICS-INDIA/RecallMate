@@ -7,8 +7,9 @@ A simple study tool that helps me recall what I learn, built with Python and Str
 - I open the app and write what I remember about a topic, in my own words.
 - After I write, I rate how well I recalled it: Again, Hard, Good, or Easy.
 - Each answer is saved with its topic, date, and rating in `recall_answers.json`.
-- A "Past recall answers" section shows everything I have saved so far, newest on top.
+- A "Past recall answers" section shows everything I have saved so far, oldest first.
 - Answers saved before the rating feature existed show "not rated" instead of a fake score.
+- It also runs a 25-minute focus session, saves a reflection after each one, shows my weakest topics, and tells me what is due for review today.
 
 ## Why I built it
 
@@ -34,7 +35,7 @@ I had never built anything with Python or Streamlit before this. I learned both 
 4. Start the app.
 
 ```bash
-git clone [https://github.com/PT-ROBOTICS-INDIA/RecallMate.git](https://github.com/PT-ROBOTICS-INDIA/RecallMate.git)
+git clone https://github.com/PT-ROBOTICS-INDIA/RecallMate.git
 cd RecallMate
 python -m venv venv
 venv\Scripts\activate

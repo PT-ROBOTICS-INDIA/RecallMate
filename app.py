@@ -2,6 +2,7 @@ import json
 import random
 import time
 import streamlit as st
+from datetime import datetime, timedelta
 
 st.title("RecallMate")
 st.write("Study Focus & Recall Coach")
@@ -43,6 +44,9 @@ if "current_topic" not in st.session_state:
 # I load my past recall answers too, so they build up over time.
 if "recalls" not in st.session_state:
     st.session_state.recalls = load_recalls()
+# I keep track of which answer I'm editing, so the app remembers it even after a rerun.
+if "editing_index" not in st.session_state:
+    st.session_state.editing_index = None
 
 # Start and Stop felt equal to me, so I put them side by side instead of stacked.
 col1, col2 = st.columns(2)
@@ -118,18 +122,48 @@ if st.session_state.current_topic:
                 with open(RECALL_FILE, "w", encoding="utf-8") as f:
                     json.dump(st.session_state.recalls, f)
                 st.success(f"Saved your recall answer as {rating_option}.")
-   
-           
 
+# Past recall answers: I want to see every answer I saved, so I can re-read it, fix a typo, or remove one I no longer need.
+st.write("Past recall answers")
+if not st.session_state.recalls:
+    st.write("No recall answers saved yet.")
+else:
     for i, entry in enumerate(st.session_state.recalls):
-        st.write(f"- {entry['topic']}  ({entry.get('date', 'earlier')})) [{entry.get('rating', 'not rated')}]")
-        st.write(entry['answer'])
-        # Each answer gets its own delete button, and the key keeps every button separate.
-        if st.button("Delete this answer", key=f"delete_{i}"):
-            st.session_state.recalls.pop(i)
-            with open(RECALL_FILE, "w", encoding="utf-8") as f:
-                json.dump(st.session_state.recalls, f)
-            st.rerun()
+        st.write(f"**{entry['topic']}** — {entry['rating']} ({entry['date']})")
+
+        # I only open one edit box at a time, so the page doesn't turn into a pile of open text boxes.
+        if st.session_state.editing_index == i:
+            new_answer = st.text_area(
+                "Edit your answer", value=entry["answer"], key=f"edit_box_{i}"
+            )
+            save_col, cancel_col = st.columns(2)
+            if save_col.button("Save changes", key=f"save_{i}"):
+                if new_answer.strip():
+                    st.session_state.recalls[i]["answer"] = new_answer.strip()
+                    # I save the whole list again after an edit, so the file always matches what I see on screen.
+                    with open(RECALL_FILE, "w", encoding="utf-8") as f:
+                        json.dump(st.session_state.recalls, f)
+                    st.session_state.editing_index = None
+                    st.rerun()
+            if cancel_col.button("Cancel", key=f"cancel_{i}"):
+                st.session_state.editing_index = None
+                st.rerun()
+        else:
+            st.write(entry["answer"])
+            edit_col, delete_col = st.columns(2)
+            if edit_col.button("Edit", key=f"edit_{i}"):
+                st.session_state.editing_index = i
+                st.rerun()
+            # Delete removes just this one answer, then I save the shorter list back to the file.
+            if delete_col.button("Delete", key=f"delete_{i}"):
+                st.session_state.recalls.pop(i)
+                with open(RECALL_FILE, "w", encoding="utf-8") as f:
+                    json.dump(st.session_state.recalls, f)
+                st.session_state.editing_index = None
+                st.rerun()
+
+        st.divider()
+
 # Weakest topics: I use my saved ratings to see which topics I keep forgetting.
 st.write("Weakest topics")
 if st.session_state.recalls:
@@ -156,4 +190,41 @@ if st.session_state.recalls:
     if shown == 0:
         st.write("No weak topics yet. Your ratings are all Good or Easy so far.")
 else:
-    st.write("Rate a few recall answers first, and your weakest topics will show up here.")            
+    st.write("Rate a few recall answers first, and your weakest topics will show up here.")
+
+st.write("What to review today")
+
+review_gaps = {"Again": 1, "Hard": 2, "Good": 4, "Easy": 7}
+latest_by_topic = {}
+
+# I use the latest dated, rated answer for each topic.
+for entry in st.session_state.recalls:
+    rating = entry.get("rating")
+    if rating not in review_gaps:
+        continue
+
+    try:
+        answered_at = datetime.strptime(entry["date"], "%d %b %Y, %I:%M %p")
+    except (KeyError, TypeError, ValueError):
+        continue
+
+    topic = entry["topic"]
+    # If two answers were saved in the same minute, I use the later entry.
+    if topic not in latest_by_topic or answered_at >= latest_by_topic[topic][0]:
+        latest_by_topic[topic] = (answered_at, rating)
+
+today = datetime.now().date()
+due = []
+
+for topic, (answered_at, rating) in latest_by_topic.items():
+    review_date = answered_at.date() + timedelta(days=review_gaps[rating])
+    if review_date <= today:
+        due.append((review_date, topic, rating))
+
+if not latest_by_topic:
+    st.write("Rate a recall answer to start your review schedule.")
+elif not due:
+    st.write("Nothing due today.")
+else:
+    for review_date, topic, rating in sorted(due):
+        st.write(f"- {topic} — last rated {rating}, due {review_date:%d %b %Y}")
