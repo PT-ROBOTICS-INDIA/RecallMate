@@ -67,7 +67,7 @@ Result: Activated the venv, reinstalled Streamlit, and ran pip show streamlit. T
 Status: Fixed.
 What I learned: A successful install does not tell me where the package went. I check for (venv) before every pip command.
 
-### Error 4: Reflection box never appeared after a session ended
+## Error 4: Reflection box never appeared after a session ended
 
 When the timer finished, I could see "Session complete. Take a short break." but the box to write what I studied was missing.
 
@@ -89,17 +89,17 @@ Status: Fixed. After switching to a form, the green "Saved your recall answer." 
 
 ## Error 6 — Recall answers saved but not shown after refresh
 
-**Problem:** I saved a recall answer and saw the "Saved your recall answer" message. After refreshing the page, my answer was gone from the screen and I was back on the "Give me something to recall" button.
+Problem: I saved a recall answer and saw the "Saved your recall answer" message. After refreshing the page, my answer was gone from the screen and I was back on the "Give me something to recall" button.
 
-**Check:** I opened `recall_answers.json` in VS Code. The topic and answer were both there, so the data was saved correctly.
+Check: I opened `recall_answers.json` in VS Code. The topic and answer were both there, so the data was saved correctly.
 
-**Cause:** The app loaded the saved answers into `st.session_state.recalls`, but I had no code to display that list. Also, `current_topic` resets to `None` on refresh, so nothing appeared.
+Cause: The app loaded the saved answers into `st.session_state.recalls`, but I had no code to display that list. Also, `current_topic` resets to `None` on refresh, so nothing appeared.
 
-**Fix:** I added a "Past recall answers" section that loops over `st.session_state.recalls` and shows each topic and answer.
+Fix: I added a "Past recall answers" section that loops over `st.session_state.recalls` and shows each topic and answer.
 
-**Lesson:** Saved and shown after refresh are two different things. A success message only proves the write worked, not that the data comes back. I need to test both.
+Lesson: Saved and shown after refresh are two different things. A success message only proves the write worked, not that the data comes back. I need to test both.
 
-**Status:** Fixed
+Status: Fixed
 
 ## Error 7 — GitHub rejected my first push because of my email
 
@@ -156,36 +156,30 @@ What I learned: A form that clears on submit can reset a value before I read it.
 
 ## Error 10 — Personal data got into git history
 
-**What happened:** My recall_answers.json and reflections.json had already
-been committed and pushed to GitHub in an earlier commit. When I later
-added them to .gitignore, that only stopped new commits. The files were
-still in the old history and stayed public on GitHub.
+What happened: My recall_answers.json and reflections.json had already been committed and pushed to GitHub in an earlier commit. When I later added them to .gitignore, that only stopped new commits. The files were still in the old history and stayed public on GitHub.
 
-**Why .gitignore did not fix it:** .gitignore only ignores files that git
-is not already tracking. A file that is already tracked keeps being
-tracked. To check this, I ran:
-git log --oneline -- recall_answers.json
-and it showed the commit that added it.
+Why .gitignore did not fix it: .gitignore only ignores files that git is not already tracking. A file that is already tracked keeps being tracked. To check this, I ran: git log --oneline -- recall_answers.json and it showed the commit that added it.
+How I fixed it: I used git filter-branch to remove both files from every commit in the history: git filter-branch --force--index-filter "git rm --cached --ignore-unmatch recall_answers.json reflections.json" --prune-empty --tag-name-filter cat -- --all Then I force-pushed so GitHub matched my cleaned local history: git push origin --force --all
 
-**How I fixed it:** I used git filter-branch to remove both files from
-every commit in the history:
-git filter-branch --force --index-filter "git rm --cached --ignore-unmatch recall_answers.json reflections.json" --prune-empty --tag-name-filter cat -- --all
-Then I force-pushed so GitHub matched my cleaned local history:
-git push origin --force --all
+A second mistake inside the fix: filter-branch refused to run at first because I had unstaged changes. I stashed them with git stash, but when I later ran git stash pop, it failed with "not a stash-like commit". This is because filter-branch with --all also rewrote the stash, breaking it.
 
-**A second mistake inside the fix:** filter-branch refused to run at first
-because I had unstaged changes. I stashed them with git stash, but when I
-later ran git stash pop, it failed with "not a stash-like commit". This is
-because filter-branch with --all also rewrote the stash, breaking it.
+How I recovered my data: filter-branch keeps a backup of the old history under refs/original. I saw it with: git for-each-ref refs/original Then I restored the exact stashed versions of my files from that backup: git checkout 13c28bbc -- recall_answers.json reflections.json and removed them from git tracking while keeping them on disk: git rm --cached recall_answers.json reflections.json
 
-**How I recovered my data:** filter-branch keeps a backup of the old
-history under refs/original. I saw it with:
-git for-each-ref refs/original
-Then I restored the exact stashed versions of my files from that backup:
-git checkout 13c28bbc -- recall_answers.json reflections.json
-and removed them from git tracking while keeping them on disk:
-git rm --cached recall_answers.json reflections.json
+What I learned: .gitignore is not a cleanup tool for files already in history. And before rewriting history, keep a separate copy of any personal data I care about, because the rewrite can affect things like the stash too.
 
-**What I learned:** .gitignore is not a cleanup tool for files already in
-history. And before rewriting history, keep a separate copy of any personal
-data I care about, because the rewrite can affect things like the stash too.
+## Error 11 — README code block was never closed
+
+Date: December 14, 2026
+Where: Reviewing README.md before committing
+
+What I saw:
+On the rendered page, the line "After that, the app opens in the browser at http://localhost:8501" was showing up inside the grey code box, as if it were a terminal command.
+
+Why it happened:
+I opened the code block with three backticks before the bash commands, but never closed it with three more after streamlit run app.py. Markdown kept treating everything below as code until it found another set of backticks.
+
+What I did:
+I added three backticks on their own line right after streamlit run app.py. Then I checked the result in VS Code's Markdown preview (Ctrl + Shift + V) instead of trusting the raw text.
+
+Status: Fixed.
+What I learned: Markdown does not guess where code ends. A missing closing fence swallows the rest of the page with no warning at all. The source looked fine to me; only the preview showed the damage.

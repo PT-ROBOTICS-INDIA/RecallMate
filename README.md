@@ -27,6 +27,8 @@ Then I built the smallest version that could test that idea, and I kept fixing i
 
 I had never built anything with Python or Streamlit before this. I learned both while building, one small step at a time, and I pushed each working piece to GitHub as I finished it.
 
+Later, when the review schedule worked, I moved its logic into a separate file and wrote tests for it. Until then I had only been checking my code by clicking around, which cannot catch a mistake that only shows up on another day.
+
 ## How to run it
 
 1. Clone the repo.
@@ -41,16 +43,33 @@ python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
+```
 After that, the app opens in the browser at `http://localhost:8501`.
-
 ## Files
 
 - `app.py` — the Streamlit app.
+- `recall_logic.py` — the review date and weakest topic logic, kept separate so it can be tested.
+- `test_recall_logic.py` — automated tests for that logic.
 - `recall_answers.json` — where my saved answers live.
+- `reflections.json` — where my saved session reflections live.
 - `requirements.txt` — what the app needs to run.
 - `progress_log.md` — what I built, day by day.
 - `error_log.md` — the real errors I hit and how I fixed them.
 
-## A note on how this was built
+## Project status
+
+### Done
+- Focus timer with start and stop
+- Save reflections to a file
+- Recall practice with self-rating
+- Delete and edit saved answers
+- Weakest topics
+- Review schedule: Again after 1 day, Hard after 2, Good after 4, Easy after 7
+- Automated tests for the review date and weakest topic logic
+
+### Next
+- Final README pass and a clean run from a fresh clone
+ 
+ ## A note on how this was built
 
 I kept two logs while building this. `progress_log.md` records what I finished each day and why I chose the next step. `error_log.md` records the real errors I hit, what caused them, and how I fixed them. I kept them because I wanted an honest record of the work, mistakes included, rather than only the finished result.

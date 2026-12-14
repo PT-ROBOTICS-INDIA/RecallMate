@@ -3,6 +3,7 @@ import random
 import time
 import streamlit as st
 from datetime import datetime, timedelta
+from recall_logic import weakest_topics, due_topics
 
 st.title("RecallMate")
 st.write("Study Focus & Recall Coach")
@@ -167,61 +168,22 @@ else:
 # Weakest topics: I use my saved ratings to see which topics I keep forgetting.
 st.write("Weakest topics")
 if st.session_state.recalls:
-    # I count how many times each topic got each rating.
-    weak_counts = {}
-    for entry in st.session_state.recalls:
-        topic = entry["topic"]
-        rating = entry.get("rating", "not rated")
-        if topic not in weak_counts:
-            weak_counts[topic] = {"Again": 0, "Hard": 0, "Good": 0, "Easy": 0}
-        if rating in weak_counts[topic]:
-            weak_counts[topic][rating] += 1
-
-    # "Again" means I forgot it completely, so it counts double. "Hard" counts once.
-    def weakness(score):
-        return score["Again"] * 2 + score["Hard"]
-
-    ranked = sorted(weak_counts.items(), key=lambda item: weakness(item[1]), reverse=True)
-    shown = 0
-    for topic, score in ranked:
-        if weakness(score) > 0:
+    ranked = weakest_topics(st.session_state.recalls)
+    if ranked:
+        for topic, score in ranked:
             st.write(f"- {topic} — Again: {score['Again']}, Hard: {score['Hard']}")
-            shown += 1
-    if shown == 0:
+    else:
         st.write("No weak topics yet. Your ratings are all Good or Easy so far.")
 else:
     st.write("Rate a few recall answers first, and your weakest topics will show up here.")
 
 st.write("What to review today")
 
-review_gaps = {"Again": 1, "Hard": 2, "Good": 4, "Easy": 7}
-latest_by_topic = {}
-
-# I use the latest dated, rated answer for each topic.
-for entry in st.session_state.recalls:
-    rating = entry.get("rating")
-    if rating not in review_gaps:
-        continue
-
-    try:
-        answered_at = datetime.strptime(entry["date"], "%d %b %Y, %I:%M %p")
-    except (KeyError, TypeError, ValueError):
-        continue
-
-    topic = entry["topic"]
-    # If two answers were saved in the same minute, I use the later entry.
-    if topic not in latest_by_topic or answered_at >= latest_by_topic[topic][0]:
-        latest_by_topic[topic] = (answered_at, rating)
-
 today = datetime.now().date()
-due = []
+due = due_topics(st.session_state.recalls, today)
 
-for topic, (answered_at, rating) in latest_by_topic.items():
-    review_date = answered_at.date() + timedelta(days=review_gaps[rating])
-    if review_date <= today:
-        due.append((review_date, topic, rating))
+if not due and not st.session_state.recalls:
 
-if not latest_by_topic:
     st.write("Rate a recall answer to start your review schedule.")
 elif not due:
     st.write("Nothing due today.")

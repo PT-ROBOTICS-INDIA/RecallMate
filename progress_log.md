@@ -71,7 +71,7 @@ Today RecallMate left my laptop for the first time. I created a public GitHub re
 
 Before committing, I made a `.gitignore` file. My `venv` folder has thousands of files that only matter on my own computer, and I did not want them hiding my real code. I also added `.env` and `secrets.toml` to it, so that if I use an API key later, I cannot upload it by accident.
 
-The push did not work the first time. GitHub rejected it because of my email privacy setting, and then I got stuck in a rebase because of a typo. I wrote both of these in my error log. In the end the commit went through with GitHub's private noreply email.
+The push did not work the first time. GitHub rejected it because of my email privacy setting (Error 7), and then I got stuck in a rebase because of a typo. I wrote both of these in my error log. In the end the commit went through with GitHub's private noreply email.
 
 ### Carrying on from here
 
@@ -105,7 +105,7 @@ This closes the plan I wrote on Day 2: note what I studied, then test myself, th
 
 ### Keeping personal data out of the repo
 
-After the weakest topics section worked, I noticed that recall_answers.json and reflections.json would soon be pushed to GitHub too. Both hold my realmanswers and notes. I added them to .gitignore so they stay on my laptop and never go into the public repo. The app still works because these files are created again when I save something.
+After the weakest topics section worked, I noticed that recall_answers.json and reflections.json would soon be pushed to GitHub too. Both hold my real answers and notes. I added them to .gitignore so they stay on my laptop and never go into the public repo. The app still works because these files are created again when I save something.
 
 ### When .gitignore was not enough
 
@@ -135,4 +135,37 @@ The last thing I added was editing. Until now I could delete an answer but not c
 
 I kept it simple: only one answer opens for editing at a time, and every change is written straight back to recall_answers.json so it survives a refresh. I tested all of it myself — editing, saving, cancelling and deleting — and each one behaved correctly.
 
-**Next target:** commit and push this work, then add small automated tests for the review-date and weakest-topic logic, so mistakes get caught by the tests and not only by me clicking around.
+### Tidying the README and saving the day's work
+
+Once the features were done, I made the README match what the app can actually do. I updated the "Project status" list so it shows the review schedule and the edit/delete option, and moved the automated tests to "next" instead of claiming they exist.
+
+I also fixed two small things I noticed while reading it back. My "Past recall answers" line said newest on top, but my app actually shows them oldest first, so I corrected it to match reality. And my clone command inside the code block had turned into a broken markdown link, so I replaced it with a plain URL that actually copies.
+
+With the code, README and progress log all in step, I committed and pushed everything to GitHub so the day's work was safe.
+
+**Next target:** write small automated tests for the review-date and weakest-topic logic, so a mistake gets caught by a test instead of only by me clicking around.
+
+## Day 4 — December 14, 2026
+
+### The schedule came back on its own
+
+Yesterday I rated my "Persistence Test" topic as Again on purpose, to check whether the app would remember it for tomorrow.
+
+Today it did. "Weakest topics" showed Persistence Test with Again: 5, Hard: 0. "What to review today" showed it as last rated Again, due 14 Dec 2026 — today.
+
+Seeing both sections side by side made the difference clear to me. Weakest topics counts every rating I have saved. What to review today only uses the latest one. One remembers history, the other decides what I should study now.
+
+I also realised I had only been checking my code by clicking around in the app. But a review schedule is supposed to work when I am not looking. That is why I want to write small tests for the review date and weakest topic logic next.
+
+## Tests, and a README I could stand behind
+
+Today I moved the review schedule logic out of `app.py` and into its own file, `recall_logic.py`. The reason was simple: I could not test a rule like "Good means review in 4 days" by clicking around the app. I could only see today's answer. A mistake in a date would show up tomorrow, or next week, when I had already forgotten what I changed.
+
+So I wrote `test_recall_logic.py` and ran it. For the first time I had something that told me "this still works" without me opening the browser and checking by hand.
+
+After that I read my own README properly, the way a stranger would. I found three real problems. A code block was never closed, so the line explaining the localhost address had been swallowed into the terminal commands. My Files list did not mention `recall_logic.py`, `test_recall_logic.py`, or `reflections.json` — the three newest files in the project. And there was no Project status section at all, so a reader had no way to tell what was finished and what was not.
+
+I fixed all three, and added one line about why I started writing tests. Then I checked the whole thing in the Markdown preview instead of trusting the raw text.
+
+Next: commit this, then do one clean run from a fresh clone to make sure the instructions actually work for someone who is not me.
+
