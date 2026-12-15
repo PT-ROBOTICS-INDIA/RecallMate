@@ -14,6 +14,8 @@ DATA_FILE = "reflections.json"
 TAGS_FILE = "tags.json"
 # I keep recall answers in their own file so they don't get mixed up with my study reflections.
 RECALL_FILE = "recall_answers.json"
+# I keep a small count of finished sessions in its own file, so it survives a restart.
+STATS_FILE = "stats.json"
 
 # If the file doesn't exist yet or is empty, I just start with an empty list instead of crashing.
 def load_reflections():
@@ -43,6 +45,17 @@ def save_tags(tags):
     with open(TAGS_FILE, "w", encoding="utf-8") as f:
         json.dump(tags, f, indent=2)
 
+def load_stats():
+    try:
+        with open(STATS_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {"sessions_completed": 0}
+
+def save_stats(stats):
+    with open(STATS_FILE, "w", encoding="utf-8") as f:
+        json.dump(stats, f, indent=2)
+
 # I need the app to remember whether a session is running, because Streamlit rebuilds the page on every click and forgets everything.
 if "end_time" not in st.session_state:
     st.session_state.end_time = None
@@ -63,6 +76,9 @@ if "recalls" not in st.session_state:
 # I load my tags once on first load, so a refresh does not lose them.
 if "tags" not in st.session_state:
     st.session_state.tags = load_tags()
+# I load my session count once, so the number does not reset on every click.
+if "stats" not in st.session_state:
+    st.session_state.stats = load_stats()
 # I keep track of which answer I'm editing, so the app remembers it even after a rerun.
 if "editing_index" not in st.session_state:
     st.session_state.editing_index = None
@@ -75,7 +91,7 @@ col1, col2 = st.columns(2)
 
 if col1.button("Start focus session"):
     # I store the exact moment the session should end, not the seconds left, because a fixed end time survives refreshes.
-    st.session_state.end_time = time.time() + 25 * 60
+    st.session_state.end_time = time.time() + 5
     st.session_state.running = True
     st.session_state.completed = False
     st.rerun()
@@ -99,6 +115,9 @@ if st.session_state.running and st.session_state.end_time:
         # My first version wrote the message inside this block and the reflection box never showed, so now I only set a flag here.
         st.session_state.running = False
         st.session_state.completed = True
+        # I count the session as soon as the timer runs out, not when I save a note.
+        st.session_state.stats["sessions_completed"] += 1
+        save_stats(st.session_state.stats)
 
 # The reflection box lives outside the countdown so it shows reliably once a session is done.
 if st.session_state.completed:
@@ -222,8 +241,9 @@ else:
 
 # A small count, so I can see how much I have saved at a glance.
 st.write(
-    f"You have {len(st.session_state.reflections)} reflections "
-    f"and {len(st.session_state.recalls)} recall answers."
+    f"You have {len(st.session_state.reflections)} reflections, "
+    f"{len(st.session_state.recalls)} recall answers, "
+    f"and {st.session_state.stats['sessions_completed']} completed focus sessions."
 )
 
 st.write("What to review today")
@@ -263,6 +283,19 @@ else:
         st.write(f"**{subject}** ({len(notes)})")
         for note_text in notes:
             st.write(f"- {note_text}")
+
+# A small chart, so I can see at a glance how my ratings are spread.
+st.write("My ratings at a glance")
+if not st.session_state.recalls:
+    st.write("Rate a few answers and a chart of your ratings will appear here.")
+else:
+    # I count every rating I have ever given, across all topics.
+    rating_counts = {"Again": 0, "Hard": 0, "Good": 0, "Easy": 0}
+    for entry in st.session_state.recalls:
+        rating = entry.get("rating")
+        if rating in rating_counts:
+            rating_counts[rating] += 1
+    st.bar_chart(rating_counts)
 
 # I don't want my notes trapped inside the app, so I let myself download everything as one file.
 st.write("Export my data")
