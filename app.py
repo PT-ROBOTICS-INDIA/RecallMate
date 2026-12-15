@@ -10,7 +10,7 @@ st.write("Study Focus & Recall Coach")
 
 # I save reflections in a real file so they survive a refresh or a restart, not just the session.
 DATA_FILE = "reflections.json"
-# I keep tags in a seperate small file, so my main reflections file stays exactly as it was.
+# I keep tags in a separate small file, so my main reflections file stays exactly as it was.
 TAGS_FILE = "tags.json"
 # I keep recall answers in their own file so they don't get mixed up with my study reflections.
 RECALL_FILE = "recall_answers.json"
@@ -30,6 +30,7 @@ def load_recalls():
     except (FileNotFoundError, json.JSONDecodeError):
         return []
 
+# If the tags file is missing or broken, I start with an empty dictionary instead of crashing.
 def load_tags():
     try:
         with open(TAGS_FILE, "r", encoding="utf-8") as f:
@@ -37,9 +38,10 @@ def load_tags():
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
 
+# I write the whole tag list back each time, the same way I do for reflections.
 def save_tags(tags):
     with open(TAGS_FILE, "w", encoding="utf-8") as f:
-        json.dump(tags, f, indent=2)       
+        json.dump(tags, f, indent=2)
 
 # I need the app to remember whether a session is running, because Streamlit rebuilds the page on every click and forgets everything.
 if "end_time" not in st.session_state:
@@ -58,6 +60,9 @@ if "current_topic" not in st.session_state:
 # I load my past recall answers too, so they build up over time.
 if "recalls" not in st.session_state:
     st.session_state.recalls = load_recalls()
+# I load my tags once on first load, so a refresh does not lose them.
+if "tags" not in st.session_state:
+    st.session_state.tags = load_tags()
 # I keep track of which answer I'm editing, so the app remembers it even after a rerun.
 if "editing_index" not in st.session_state:
     st.session_state.editing_index = None
@@ -70,7 +75,7 @@ col1, col2 = st.columns(2)
 
 if col1.button("Start focus session"):
     # I store the exact moment the session should end, not the seconds left, because a fixed end time survives refreshes.
-    st.session_state.end_time = time.time() + 25*60  # 25 minutes
+    st.session_state.end_time = time.time() + 25 * 60
     st.session_state.running = True
     st.session_state.completed = False
     st.rerun()
@@ -99,9 +104,15 @@ if st.session_state.running and st.session_state.end_time:
 if st.session_state.completed:
     st.success("Session complete. Take a short break.")
     note = st.text_area("What did you study in this session?")
+    # A tag is optional, because I do not always want to group a session.
+    tag = st.text_input("Subject or tag (optional)", placeholder="e.g. Biology")
     if st.button("Save reflection"):
         if note.strip():
             st.session_state.reflections.append(note.strip())
+            # I only save a tag when I actually typed one, so blank tags do not pile up.
+            if tag.strip():
+                st.session_state.tags[note.strip()] = tag.strip()
+                save_tags(st.session_state.tags)
             # I write the whole list back to the file each time, so the newest note is kept on disk.
             with open(DATA_FILE, "w", encoding="utf-8") as f:
                 json.dump(st.session_state.reflections, f)
@@ -204,10 +215,11 @@ else:
                     json.dump(st.session_state.recalls, f)
                 st.session_state.editing_index = None
                 st.session_state.confirm_delete = None
-                st.rerun()  
+                st.rerun()
             if no_col.button("Cancel", key=f"no_{i}"):
                 st.session_state.confirm_delete = None
                 st.rerun()
+
 # A small count, so I can see how much I have saved at a glance.
 st.write(
     f"You have {len(st.session_state.reflections)} reflections "
@@ -236,4 +248,38 @@ if not strong:
     st.write("Rate a few answers Good or Easy to see your strengths.")
 else:
     for topic, score in strong[:5]:
-        st.write(f"- **{topic}** — Good: {score['Good']}, Easy: {score['Easy']}")                
+        st.write(f"- **{topic}** — Good: {score['Good']}, Easy: {score['Easy']}")
+
+# I want to see my reflections grouped by subject, not just in one long list.
+st.write("Subjects")
+if not st.session_state.tags:
+    st.write("No subjects tagged yet. Add one when you save a reflection.")
+else:
+    by_subject = {}
+    for note_text, subject in st.session_state.tags.items():
+        by_subject.setdefault(subject, []).append(note_text)
+    # Sorted, so the subjects appear in the same order every time I open the app.
+    for subject, notes in sorted(by_subject.items()):
+        st.write(f"**{subject}** ({len(notes)})")
+        for note_text in notes:
+            st.write(f"- {note_text}")
+
+# I don't want my notes trapped inside the app, so I let myself download everything as one file.
+st.write("Export my data")
+if not st.session_state.reflections and not st.session_state.recalls:
+    st.write("Nothing to export yet. Save a reflection or a recall answer first.")
+else:
+    # I keep everything in one dictionary, so one download holds all three parts.
+    export_data = {
+        "reflections": st.session_state.reflections,
+        "recall_answers": st.session_state.recalls,
+        "tags": st.session_state.tags,
+    }
+    export_text = json.dumps(export_data, indent=2, ensure_ascii=False)
+    # The date in the file name means two exports never overwrite each other.
+    st.download_button(
+        "Download my data as JSON",
+        data=export_text,
+        file_name=f"recallmate_backup_{time.strftime('%Y-%m-%d')}.json",
+        mime="application/json",
+    )
