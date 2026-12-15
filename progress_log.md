@@ -167,5 +167,32 @@ After that I read my own README properly, the way a stranger would. I found thre
 
 I fixed all three, and added one line about why I started writing tests. Then I checked the whole thing in the Markdown preview instead of trusting the raw text.
 
+### Where I stopped
 
+Today ended with the review logic in its own file and a test file that checks it. The next step is to look at the app the way a new user would, and fix what feels unfinished.
 
+## Day 5 — December 15, 2026
+
+### Making delete safer
+
+Until today, pressing Delete removed an answer immediately. A wrong click meant losing the answer for good, so I decided that deleting should ask first.
+
+Now Delete shows a warning, "Are you sure you want to delete this answer? This cannot be undone," with a button to confirm and a Cancel button. I tested all three paths: Delete shows the warning, Cancel keeps the answer, and confirming removes it. After a refresh, the deleted answer stayed gone.
+
+It did not work the first time. The app crashed with an AttributeError because I used a new value, `confirm_delete`, without creating it when the app starts. Then I hit an indentation error after updating code. Both are in `error_log.md` as Error 12 and Error 13. What I took from it is that every value kept in `session_state` has to exist before the code reads it.
+
+### Making the app kinder to empty and old data
+
+I also went through the app looking for places that could break or confuse someone new. Older answers saved before ratings and dates existed now show "not rated" and "earlier" instead of crashing. Empty sections now say what to do next, such as "Finish a focus session and save what you studied." If I press a rating without writing an answer, the app warns me. A short line also shows how many reflections and recall answers I have saved.
+
+### Searching old reflections
+
+By now I had enough notes that finding one meant scrolling through the whole list. I added a search box above Past reflections, so a single word pulls out the matching notes.
+
+The filter ignores upper and lower case, and a blank box shows everything again. The label says "Filter reflections. Leave blank to show all," so the behaviour is clear without reading the code.
+
+It looked broken at first. I typed "pers" and the list did not move, and I assumed the lower case letters were the problem. The real reason was that Streamlit sends the text only when I press Enter, not on every key. Once I pressed Enter, the filter worked. It is written up as Error 14.
+
+### Where I stopped
+
+Past reflections can now be searched by any word,and the empty and old-data cases are handled. Next I will commit and push today's changes, then use the app for a full week to see whether the 1/2/4/7 day schedule actually helps.
