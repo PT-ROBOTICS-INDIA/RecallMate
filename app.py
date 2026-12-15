@@ -10,6 +10,8 @@ st.write("Study Focus & Recall Coach")
 
 # I save reflections in a real file so they survive a refresh or a restart, not just the session.
 DATA_FILE = "reflections.json"
+# I keep tags in a seperate small file, so my main reflections file stays exactly as it was.
+TAGS_FILE = "tags.json"
 # I keep recall answers in their own file so they don't get mixed up with my study reflections.
 RECALL_FILE = "recall_answers.json"
 
@@ -27,6 +29,17 @@ def load_recalls():
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
         return []
+
+def load_tags():
+    try:
+        with open(TAGS_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+def save_tags(tags):
+    with open(TAGS_FILE, "w", encoding="utf-8") as f:
+        json.dump(tags, f, indent=2)       
 
 # I need the app to remember whether a session is running, because Streamlit rebuilds the page on every click and forgets everything.
 if "end_time" not in st.session_state:
@@ -57,7 +70,7 @@ col1, col2 = st.columns(2)
 
 if col1.button("Start focus session"):
     # I store the exact moment the session should end, not the seconds left, because a fixed end time survives refreshes.
-    st.session_state.end_time = time.time() + 60
+    st.session_state.end_time = time.time() + 25*60  # 25 minutes
     st.session_state.running = True
     st.session_state.completed = False
     st.rerun()
