@@ -198,6 +198,42 @@ It looked broken at first. I typed "pers" and the list did not move, and I assum
 I stopped trusting my memory and opened app.py next to my checklist. Four boxes were ticked that were not true: the count line, the strengths section, weakest topics, and "What to review today" were never on the page. The logic existed in recall_logic.py, but app.py never called it.
 I added a strengths function and four small sections that finally show the data I was already saving. Again comes back in a day, Easy in a week, and the weak topics list comes from my real ratings.
 
+### Grouping notes by subject
+
+I wanted to see my reflections by subject, not in one long list. But I did not want to touch reflections.json, because that file already works and holds all my notes.
+
+So I kept tags in a separate small file, tags.json, and left the main file alone. A tag is optional: if I leave the box blank,  the reflection saves exactly like before and nothing breaks.
+
+The code turned out small. One input box under the reflection box, one dictionary that maps a note to its subject, and a Subjects section at the bottom that groups my notes and shows a count next to each subject.
+
+I tested it with a real session: wrote a reflection, tagged it Biology, refreshed the page, and it was still there under Subjects. Older reflections without tags stayed in Past reflections as usual.
+
+### Taking my data out
+
+Tags were done, but my notes still only lived inside the app. If I ever stopped using it, everything I wrote would be stuck in three json files I could not read easily.
+
+So I added an export button at the bottom. One click downloads everything as a single JSON file: my reflections, my recall answers with their ratings and dates, and my tags. I put the date in the file name, so two backups never overwrite each other.
+
+The button only appears once there is something to export. If I have not saved anything yet, the app just tells me to save a reflection first instead of handing me an empty file.
+
+I tested it by exporting, opening the file in Notepad, and checking that all three parts were there. Then I deleted the downloaded file and confirmed the app still worked without it.
+
+### Counting my sessions
+
+The timer forgot each session as soon as it hit zero. I saved a count in
+`stats.json` and showed it at the top. To test it without waiting 25 minutes, I
+changed the timer to five seconds, ran a session, and saw the count go up by one.
+It survived a refresh, so I set the timer back to 25 * 60.
+
+### Seeing my ratings at a glance
+
+Last came a bar chart of my ratings: Again, Hard, Good and Easy. I saved one
+answer rated Good, the Good bar grew by one, and the numbers matched what I could
+count in `recall_answers.json` by hand.
+
 ### Where I stopped
 
-Currently I am checking my checklist parallel to app.py to see if each logic exists there.Fixed the four false cross; tags and the rest of Part 3 are still pending.
+All of Part 3 is now ticked: tags, export, session counter and chart.
+
+**Next target:** test the whole app the way a new user would, including opening
+it with no data files at all.
