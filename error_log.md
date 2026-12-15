@@ -234,7 +234,6 @@ What I learned: Every session_state value must be created before it is read.
 
 ## Error 13 — IndentationError and Cancel button not showing
 
-Date: December 15, 2026
 Where: Updating the delete confirmation code
 
 What happened:
@@ -251,7 +250,6 @@ What I learned: In Python, spacing is part of the code. A line at the wrong leve
 
 ## Error 14 — The search filter seemed not to work
 
-Date: December 15, 2026
 Where: The new search box above Past reflections
 
 What happened:
@@ -261,10 +259,28 @@ Why it happened:
 The case was never the problem, because I applied .lower() to both the search text and every reflection. The real cause was that Streamlit's text_input does not update on each keypress. It passes the value only when Enter is pressed or the box loses focus, so the list stayed old while I was still typing.
 
 What I did:
-I kept the filter case-insensitive, and changed the label to "Filter reflections. Leave blank to show all" so the interaction is obvious. Pressing Enter now filters correctly, and clearing the box brings every note back.
+Nothing in the filter logic needed fixing. I kept the filter case-insensitive, and changed the label to "Filter reflections. Leave blank to show all" so the interaction is obvious. Pressing Enter now filters correctly, and clearing the box brings every note back.
 
 Status: Fixed.
 What I learned: A Streamlit text box is not a live search bar. Enter is part of how it works, so the interface has to say so instead of leaving the user to guess.
+
+## Error 15 — The answer box kept the old answer after saving
+
+Where: The recall answer box, after picking a rating
+
+What happened:
+I wrote an answer, picked a rating, and it saved correctly. But the same text stayed in the box, so when the next topic came up I had to backspace the whole old answer before I could start.
+
+Why it happened:
+Streamlit remembers what is typed in a text box and keeps showing it. Saving my answer to the file did not tell the box to forget the old text.
+
+What I did:
+I added a flag called clear_recall_box and a fixed key for the box. After every save, and whenever I ask for a new topic, the flag is set to True. At the top of the page, before the box is drawn, the app empties the box and resets the flag. I clear it at the top because Streamlit only allows a widget's value to change before that widget is created.
+
+My first attempt changed the box's key after every save instead. That looked correct but the old text still stayed, so I dropped it and went with clearing the value directly.
+
+Status: Fixed.
+What I learned: Changing a widget's key is not the same as clearing its value. If I want an empty box, I should set the value myself, before the box is drawn.
 
 ## What I want to remember for next time
 

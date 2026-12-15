@@ -85,6 +85,20 @@ if "editing_index" not in st.session_state:
 # I keep track of which answer is waiting for a delete confirmation.
 if "confirm_delete" not in st.session_state:
     st.session_state.confirm_delete = None
+# I use one fixed key for the answer box, and a flag that tells the app to empty it.
+# Streamlit only lets me change a box's value before the box is drawn, so I clear it at the top of the page.
+if "clear_recall_box" not in st.session_state:
+    st.session_state.clear_recall_box = False
+# I keep the save message here, so it still shows after the page reruns to empty the box.
+if "recall_saved_msg" not in st.session_state:
+    st.session_state.recall_saved_msg = None
+if "recall_answer_box" not in st.session_state:
+    st.session_state.recall_answer_box = ""
+
+# If a save or a new topic asked for a clean box, empty it now, before the box is drawn.
+if st.session_state.clear_recall_box:
+    st.session_state.recall_answer_box = ""
+    st.session_state.clear_recall_box = False
 
 # Start and Stop felt equal to me, so I put them side by side instead of stacked.
 col1, col2 = st.columns(2)
@@ -160,11 +174,23 @@ st.write("Recall practice")
 if st.button("Give me something to recall"):
     if st.session_state.reflections:
         st.session_state.current_topic = random.choice(st.session_state.reflections)
+        # A new topic means a new answer, so I ask for a clean box and drop the old message.
+        st.session_state.clear_recall_box = True
+        st.session_state.recall_saved_msg = None
+        st.rerun()
     else:
         st.write("Save a reflection first, so there is something to recall.")
 if st.session_state.current_topic:
     st.info(f"Try to explain this from memory: {st.session_state.current_topic}")
-    recall_answer = st.text_area("Write what you remember about this topic")
+    # A short message from the last save, shown here because the page reruns to empty the box.
+    if st.session_state.recall_saved_msg:
+        st.success(st.session_state.recall_saved_msg)
+        st.session_state.recall_saved_msg = None
+    # The box is emptied at the top of the page, so I only read it here.
+    recall_answer = st.text_area(
+        "Write what you remember about this topic",
+        key="recall_answer_box",
+    )
     # I used to have a radio button here, but inside a form it reset to "Again" on submit, so I switched to four buttons instead.
     st.write("How well did you recall it?")
     rating_cols = st.columns(4)
@@ -181,7 +207,10 @@ if st.session_state.current_topic:
                 # I save the whole recall list to its own file each time, so no answer is lost.
                 with open(RECALL_FILE, "w", encoding="utf-8") as f:
                     json.dump(st.session_state.recalls, f)
-                st.success(f"Saved your recall answer as {rating_option}.")
+                # I ask for a clean box and keep the message for after the rerun.
+                st.session_state.clear_recall_box = True
+                st.session_state.recall_saved_msg = f"Saved your recall answer as {rating_option}."
+                st.rerun()
             else:
                 st.warning("Write something first, then pick a rating.")
 

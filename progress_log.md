@@ -231,9 +231,17 @@ Last came a bar chart of my ratings: Again, Hard, Good and Easy. I saved one
 answer rated Good, the Good bar grew by one, and the numbers matched what I could
 count in `recall_answers.json` by hand.
 
+### Emptying the answer box after saving
+
+Saving an answer worked, but the text stayed in the box. When the next topic came up, I had to backspace the whole old answer before writing the new one. That should not be my job.
+
+Streamlit has no direct way to empty a text box. My first try changed the box's key after every save, which looked like the right idea but still left the old text on screen. Then I learned that a widget's value can only be changed before the widget is drawn. So I emptied the box at the top of the page, before it appears, and set a flag to do that after every save and every new topic. My saved message also had to be kept in `session_state`, so it survives the rerun that clears the box.
+
+This is Error 15 in my error log. What I learned is that changing a widget's key is not the same as clearing its value.
+
 ### Where I stopped
 
-All of Part 3 is now ticked: tags, export, session counter and chart.
+Day 5 ended with the last three features in place — export, a session counter and a ratings chart — plus a cleaner recall flow that starts with an empty box every time.
 
-**Next target:** test the whole app the way a new user would, including opening
-it with no data files at all.
+**Next target:** test the whole app the way a new user would, including opening it with no data files at all.
+

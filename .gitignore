@@ -7,3 +7,4 @@ __pycache__/
 recall_answers.json
 reflections.json
 tags.json
+stats.json
