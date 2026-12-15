@@ -100,8 +100,17 @@ st.write("Past reflections")
 if not st.session_state.reflections:
     st.write("No reflections saved yet. Finish a focus session and save what you studied.")
 else:
-    for item in st.session_state.reflections:
-        st.write(f"- {item}")
+    reflection_search = st.text_input("Search reflections", placeholder="Type a word,then press Enter")
+    st.caption("Type a word and press Enter to filter reflections. Leave blank to show all.")
+    matches = [
+        r for r in st.session_state.reflections
+        if reflection_search.lower() in r.lower()
+    ]
+    if not matches:
+        st.write("No reflections match your search.")
+    else:
+        for item in matches:
+            st.write(f"- {item}")
 
 # Recall practice picks one saved topic and asks me to explain it from memory.
 st.write("Recall practice")
