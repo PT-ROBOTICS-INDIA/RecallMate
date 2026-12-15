@@ -193,6 +193,11 @@ The filter ignores upper and lower case, and a blank box shows everything again.
 
 It looked broken at first. I typed "pers" and the list did not move, and I assumed the lower case letters were the problem. The real reason was that Streamlit sends the text only when I press Enter, not on every key. Once I pressed Enter, the filter worked. It is written up as Error 14.
 
+### Checking the checklist against the code
+
+I stopped trusting my memory and opened app.py next to my checklist. Four boxes were ticked that were not true: the count line, the strengths section, weakest topics, and "What to review today" were never on the page. The logic existed in recall_logic.py, but app.py never called it.
+I added a strengths function and four small sections that finally show the data I was already saving. Again comes back in a day, Easy in a week, and the weak topics list comes from my real ratings.
+
 ### Where I stopped
 
-Past reflections can now be searched by any word,and the empty and old-data cases are handled. Next I will commit and push today's changes, then use the app for a full week to see whether the 1/2/4/7 day schedule actually helps.
+Currently I am checking my checklist parallel to app.py to see if each logic exists there.Fixed the four false cross; tags and the rest of Part 3 are still pending.
