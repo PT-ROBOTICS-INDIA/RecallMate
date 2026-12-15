@@ -3,7 +3,7 @@ import random
 import time
 import streamlit as st
 from datetime import datetime, timedelta
-from recall_logic import weakest_topics, due_topics
+from recall_logic import weakest_topics, due_topics, strengths
 
 st.title("RecallMate")
 st.write("Study Focus & Recall Coach")
@@ -57,7 +57,7 @@ col1, col2 = st.columns(2)
 
 if col1.button("Start focus session"):
     # I store the exact moment the session should end, not the seconds left, because a fixed end time survives refreshes.
-    st.session_state.end_time = time.time() + 25 * 60
+    st.session_state.end_time = time.time() + 60
     st.session_state.running = True
     st.session_state.completed = False
     st.rerun()
@@ -195,3 +195,32 @@ else:
             if no_col.button("Cancel", key=f"no_{i}"):
                 st.session_state.confirm_delete = None
                 st.rerun()
+# A small count, so I can see how much I have saved at a glance.
+st.write(
+    f"You have {len(st.session_state.reflections)} reflections "
+    f"and {len(st.session_state.recalls)} recall answers."
+)
+
+st.write("What to review today")
+due = due_topics(st.session_state.recalls, datetime.now().date())
+if not due:
+    st.write("Nothing is due today. Enjoy the break.")
+else:
+    for review_date, topic, rating in due:
+        st.write(f"- **{topic}** — last rated {rating}, due {review_date.strftime('%d %b %Y')}")
+
+st.write("Weakest topics")
+weak = weakest_topics(st.session_state.recalls)
+if not weak:
+    st.write("Rate a few answers Again or Hard and they will show up here.")
+else:
+    for topic, score in weak[:5]:
+        st.write(f"- **{topic}** — Again: {score['Again']}, Hard: {score['Hard']}")
+
+st.write("Strengths")
+strong = strengths(st.session_state.recalls)
+if not strong:
+    st.write("Rate a few answers Good or Easy to see your strengths.")
+else:
+    for topic, score in strong[:5]:
+        st.write(f"- **{topic}** — Good: {score['Good']}, Easy: {score['Easy']}")                

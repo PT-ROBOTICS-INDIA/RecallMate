@@ -48,3 +48,13 @@ def due_topics(recalls, today):
         if review_date <= today:
             due.append((review_date, topic, rating))
     return sorted(due)
+def strengths(recalls):
+    counts = count_ratings(recalls)
+    ranked = sorted(
+        counts.items(),
+        key=lambda item: -(item[1]["Good"] + item[1]["Easy"])
+    )
+    return [
+        (topic, score) for topic, score in ranked
+        if score["Good"] + score["Easy"] > 0
+    ]    
