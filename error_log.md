@@ -183,3 +183,23 @@ I added three backticks on their own line right after streamlit run app.py. Then
 
 Status: Fixed.
 What I learned: Markdown does not guess where code ends. A missing closing fence swallows the rest of the page with no warning at all. The source looked fine to me; only the preview showed the damage.
+
+---
+
+
+
+## Error 12 — AttributeError: `confirm_delete` missing
+
+Date: December 15,2026
+
+- What happened: After I added delete confirmation, the app crashed with `AttributeError: st.session_state has no attribute "confirm_delete"`.
+- Cause: I read `st.session_state.confirm_delete` in the code, but I never created it when the app starts.
+- Fix: I added a startup check that sets `confirm_delete` to `None` if it does not exist yet, the same way as my other session values.
+- What I learned: Every `session_state` value must be created before it is read.
+
+## Error 13 — IndentationError and Cancel button not showing
+
+- What happened: After I updated `app.py`, I got an IndentationError. After fixing it, the Cancel button was not visible.
+- Cause: Some lines were not aligned with the `if` blocks around them.
+- Fix: I aligned the lines so they sit at the same level as the matching blocks.
+- What I learned: In Python, spacing is part of the code.

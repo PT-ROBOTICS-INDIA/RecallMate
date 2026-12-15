@@ -157,7 +157,7 @@ Seeing both sections side by side made the difference clear to me. Weakest topic
 
 I also realised I had only been checking my code by clicking around in the app. But a review schedule is supposed to work when I am not looking. That is why I want to write small tests for the review date and weakest topic logic next.
 
-## Tests, and a README I could stand behind
+### Tests, and a README I could stand behind
 
 Today I moved the review schedule logic out of `app.py` and into its own file, `recall_logic.py`. The reason was simple: I could not test a rule like "Good means review in 4 days" by clicking around the app. I could only see today's answer. A mistake in a date would show up tomorrow, or next week, when I had already forgotten what I changed.
 
@@ -167,5 +167,5 @@ After that I read my own README properly, the way a stranger would. I found thre
 
 I fixed all three, and added one line about why I started writing tests. Then I checked the whole thing in the Markdown preview instead of trusting the raw text.
 
-Next: commit this, then do one clean run from a fresh clone to make sure the instructions actually work for someone who is not me.
+
 

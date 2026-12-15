@@ -48,6 +48,9 @@ if "recalls" not in st.session_state:
 # I keep track of which answer I'm editing, so the app remembers it even after a rerun.
 if "editing_index" not in st.session_state:
     st.session_state.editing_index = None
+# I keep track of which answer is waiting for a delete confirmation.
+if "confirm_delete" not in st.session_state:
+    st.session_state.confirm_delete = None
 
 # Start and Stop felt equal to me, so I put them side by side instead of stacked.
 col1, col2 = st.columns(2)
@@ -93,8 +96,10 @@ if st.session_state.completed:
             st.rerun()
 
 # I can see everything I have written so far, so I can go back and test myself later.
-if st.session_state.reflections:
-    st.write("Past reflections")
+st.write("Past reflections")
+if not st.session_state.reflections:
+    st.write("No reflections saved yet. Finish a focus session and save what you studied.")
+else:
     for item in st.session_state.reflections:
         st.write(f"- {item}")
 
@@ -103,6 +108,8 @@ st.write("Recall practice")
 if st.button("Give me something to recall"):
     if st.session_state.reflections:
         st.session_state.current_topic = random.choice(st.session_state.reflections)
+    else:
+        st.write("Save a reflection first, so there is something to recall.")
 if st.session_state.current_topic:
     st.info(f"Try to explain this from memory: {st.session_state.current_topic}")
     recall_answer = st.text_area("Write what you remember about this topic")
@@ -123,6 +130,8 @@ if st.session_state.current_topic:
                 with open(RECALL_FILE, "w", encoding="utf-8") as f:
                     json.dump(st.session_state.recalls, f)
                 st.success(f"Saved your recall answer as {rating_option}.")
+            else:
+                st.warning("Write something first, then pick a rating.")
 
 # Past recall answers: I want to see every answer I saved, so I can re-read it, fix a typo, or remove one I no longer need.
 st.write("Past recall answers")
@@ -130,7 +139,10 @@ if not st.session_state.recalls:
     st.write("No recall answers saved yet.")
 else:
     for i, entry in enumerate(st.session_state.recalls):
-        st.write(f"**{entry['topic']}** — {entry['rating']} ({entry['date']})")
+        # Older answers may have been saved before ratings or dates existed, so I show a fallback instead of crashing.
+        rating = entry.get("rating", "not rated")
+        date = entry.get("date", "earlier")
+        st.write(f"**{entry['topic']}** — {rating} ({date})")
 
         # I only open one edit box at a time, so the page doesn't turn into a pile of open text boxes.
         if st.session_state.editing_index == i:
@@ -155,38 +167,22 @@ else:
             if edit_col.button("Edit", key=f"edit_{i}"):
                 st.session_state.editing_index = i
                 st.rerun()
-            # Delete removes just this one answer, then I save the shorter list back to the file.
+            # Delete asks first, because a wrong click cannot be undone.
             if delete_col.button("Delete", key=f"delete_{i}"):
+                st.session_state.confirm_delete = i
+                st.rerun()
+
+        # The confirmation sits outside the edit block, so it shows no matter which answer it belongs to.
+        if st.session_state.confirm_delete == i:
+            st.warning("Are you sure you want to delete this answer? This cannot be undone.")
+            yes_col, no_col = st.columns(2)
+            if yes_col.button("Yes, delete", key=f"yes_{i}"):
                 st.session_state.recalls.pop(i)
                 with open(RECALL_FILE, "w", encoding="utf-8") as f:
                     json.dump(st.session_state.recalls, f)
                 st.session_state.editing_index = None
+                st.session_state.confirm_delete = None
+                st.rerun()  
+            if no_col.button("Cancel", key=f"no_{i}"):
+                st.session_state.confirm_delete = None
                 st.rerun()
-
-        st.divider()
-
-# Weakest topics: I use my saved ratings to see which topics I keep forgetting.
-st.write("Weakest topics")
-if st.session_state.recalls:
-    ranked = weakest_topics(st.session_state.recalls)
-    if ranked:
-        for topic, score in ranked:
-            st.write(f"- {topic} — Again: {score['Again']}, Hard: {score['Hard']}")
-    else:
-        st.write("No weak topics yet. Your ratings are all Good or Easy so far.")
-else:
-    st.write("Rate a few recall answers first, and your weakest topics will show up here.")
-
-st.write("What to review today")
-
-today = datetime.now().date()
-due = due_topics(st.session_state.recalls, today)
-
-if not due and not st.session_state.recalls:
-
-    st.write("Rate a recall answer to start your review schedule.")
-elif not due:
-    st.write("Nothing due today.")
-else:
-    for review_date, topic, rating in sorted(due):
-        st.write(f"- {topic} — last rated {rating}, due {review_date:%d %b %Y}")

@@ -29,22 +29,48 @@ I had never built anything with Python or Streamlit before this. I learned both 
 
 Later, when the review schedule worked, I moved its logic into a separate file and wrote tests for it. Until then I had only been checking my code by clicking around, which cannot catch a mistake that only shows up on another day.
 
-## How to run it
+## How to run
 
-1. Clone the repo.
-2. Create and turn on a virtual environment.
-3. Install the requirements.
-4. Start the app.
+1. Clone the repository:
 
-```bash
+```
 git clone https://github.com/PT-ROBOTICS-INDIA/RecallMate.git
 cd RecallMate
+```
+
+2. Create a virtual environment:
+
+```
 python -m venv venv
+```
+
+3. Activate it:
+
+```
 venv\Scripts\activate
+```
+
+If PowerShell blocks the script with a "running scripts is disabled" error, run this once in the same window and try again. It only affects that window, not your whole system:
+
+```
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+4. Install the requirements:
+
+```
 pip install -r requirements.txt
+```
+
+5. Start the app:
+
+```
 streamlit run app.py
 ```
-After that, the app opens in the browser at `http://localhost:8501`.
+
+The app opens in your browser at the address Streamlit prints, usually `http://localhost:8501`.
+
+
 ## Files
 
 - `app.py` — the Streamlit app.
@@ -55,6 +81,8 @@ After that, the app opens in the browser at `http://localhost:8501`.
 - `requirements.txt` — what the app needs to run.
 - `progress_log.md` — what I built, day by day.
 - `error_log.md` — the real errors I hit and how I fixed them.
+
+`recall_answers.json` and `reflections.json` are created the first time you save something. They are not in the repo, because they hold personal notes.
 
 ## Project status
 
@@ -68,8 +96,8 @@ After that, the app opens in the browser at `http://localhost:8501`.
 - Automated tests for the review date and weakest topic logic
 
 ### Next
-- Final README pass and a clean run from a fresh clone
- 
- ## A note on how this was built
+- Use it for a full week and see whether the review schedule brings topics back at the right time
+
+## A note on how this was built
 
 I kept two logs while building this. `progress_log.md` records what I finished each day and why I chose the next step. `error_log.md` records the real errors I hit, what caused them, and how I fixed them. I kept them because I wanted an honest record of the work, mistakes included, rather than only the finished result.
