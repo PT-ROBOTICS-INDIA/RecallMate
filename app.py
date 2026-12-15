@@ -91,7 +91,7 @@ col1, col2 = st.columns(2)
 
 if col1.button("Start focus session"):
     # I store the exact moment the session should end, not the seconds left, because a fixed end time survives refreshes.
-    st.session_state.end_time = time.time() + 5
+    st.session_state.end_time = time.time() + 25 * 60  # 25 minutes in seconds
     st.session_state.running = True
     st.session_state.completed = False
     st.rerun()
