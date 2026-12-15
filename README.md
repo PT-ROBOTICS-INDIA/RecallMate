@@ -10,6 +10,10 @@ A simple study tool that helps me recall what I learn, built with Python and Str
 - A "Past recall answers" section shows everything I have saved so far, oldest first.
 - Answers saved before the rating feature existed show "not rated" instead of a fake score.
 - It also runs a 25-minute focus session, saves a reflection after each one, shows my weakest topics, and tells me what is due for review today.
+- Asks for confirmation before deleting a saved recall answer.
+- Search past reflections by any word, with a blank box showing all notes.
+- Optional subject tags, with a Subjects section that groups notes by subject.
+- Export all data as one JSON file.
 
 ## Why I built it
 
@@ -81,6 +85,8 @@ The app opens in your browser at the address Streamlit prints, usually `http://l
 - `requirements.txt` — what the app needs to run.
 - `progress_log.md` — what I built, day by day.
 - `error_log.md` — the real errors I hit and how I fixed them.
+- `tags.json`— subject tags for reflections(created when you first add one).
+- `stats.json`— completed focus session count
 
 `recall_answers.json` and `reflections.json` are created the first time you save something. They are not in the repo, because they hold personal notes.
 
