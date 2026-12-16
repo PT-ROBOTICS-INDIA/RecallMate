@@ -114,3 +114,23 @@ The app opens in your browser at the address Streamlit prints, usually `http://l
 ## A note on how this was built
 
 I kept two logs while building this. `progress_log.md` records what I finished each day and why I chose the next step. `error_log.md` records the real errors I hit, what caused them, and how I fixed them. I kept them because I wanted an honest record of the work, mistakes included, rather than only the finished result.
+
+## Screenshots
+
+![RecallMate home screen and focus timer](Evidence/00-app-full-screen.png)
+
+| Focus Timer | Subjects |
+|---|---|
+| ![Focus timer](Evidence/01-home-timer.png) | ![Subjects](Evidence/02-subjects.jpeg) |
+
+| Saved Reflection | Reflections Search |
+|---|---|
+| ![Saved reflection](Evidence/03-calculus-reflection.png) | ![Search](Evidence/04-reflections-search.jpeg) |
+
+| Recall Answers & Ratings | Weakest Topics |
+|---|---|
+| ![Recall ratings](Evidence/05-recall-ratings.jpeg) | ![Weakest topics](Evidence/06-weakest_topics.jpeg) |
+
+![Ratings Chart](Evidence/07-ratings-chart.png)
+
+![Recall save confirmation](Evidence/1a-recall-save-confirmation.png)
