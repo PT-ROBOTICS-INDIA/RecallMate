@@ -51,30 +51,30 @@ Built by me, Pratishtha Tripathi. This is everything that must be true before I 
 - [✅] `git status` shows no personal data files (recall_answers.json and reflections.json must be ignored).
 - [✅] .gitignore still lists venv/, __pycache__/, *.pyc, .env, and .streamlit/secrets.toml.
 - [✅] requirements.txt lists exactly what the app needs (streamlit).
-- [] Every file in the repo belongs there; delete any junk files.
-- [ ] Latest changes committed with a clear, honest message.
-- [ ] Everything pushed; the GitHub page matches my laptop.
-- [ ] Open the repo on GitHub and confirm my personal data is NOT visible.
+- [✅] Every file in the repo belongs there; delete any junk files.
+- [✅] Latest changes committed with a clear, honest message.
+- [✅] Everything pushed; the GitHub page matches my laptop.
+- [✅] Open the repo on GitHub and confirm my personal data is NOT visible.
 
 ## PART 6 — DOCUMENTATION (the part people actually read)
 
 
-- [ ] README.md rewritten in my own words:
+- [✅] README.md rewritten in my own words:
 - what RecallMate is (one honest paragraph)
 - why I built it (my real reason)
 - how to run it (exact copy-paste commands)
 - what works now and what is next (next = not done)
 - screenshot(s) embedded
- - [ ] progress_log.md tells the full story from Day 1 to now, in my voice.
- - [ ] error_log.md has every real error with its cause and fix, including Error 10 (the git history cleanup).
- - [ ] Nothing anywhere says "AI-powered" (it is not).
- - [ ] No invented feature is described as finished.
+ - [✅] progress_log.md tells the full story from Day 1 to now, in my voice.
+ - [✅] error_log.md has every real error with its cause and fix, including Error 10 (the git history cleanup).
+ - [✅] Nothing anywhere says "AI-powered" (it is not).
+ - [✅] No invented feature is described as finished.
 
 
 ## PART 7A — MAKE IT SHOWABLE
 
 
-- [ ] Take 3-4 clean screenshots: timer running, a saved reflection, a rated
+- [✅] Take 3-4 clean screenshots: timer running, a saved reflection, a rated
       recall answer, and the review list.
 - [ ] Save them in a screenshots/ folder in the repo and link them in README.
 - [ ] Write project_story.md: the problem, the hardest bug and what it taught me, and what I would build next. This is my application raw material.
