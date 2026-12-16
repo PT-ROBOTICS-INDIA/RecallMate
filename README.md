@@ -133,4 +133,33 @@ I kept two logs while building this. `progress_log.md` records what I finished e
 
 ![Ratings Chart](Evidence/07-ratings-chart.png)
 
+![Recall save confirmation](Evidence/1a-recall-save-confirmation.png)## Screenshots
+
+![RecallMate home screen and focus timer](Evidence/00-app-full-screen.png)
+
+| Focus Timer | Subjects |
+|---|---|
+| ![Focus timer](Evidence/01-home-timer.png) | ![Subjects](Evidence/02-subjects.jpeg) |
+
+| Saved Reflection | Reflections Search |
+|---|---|
+| ![Saved reflection](Evidence/03-calculus-reflection.png) | ![Search](Evidence/04-reflections-search.jpeg) |
+
+| Recall Answers & Ratings | Weakest Topics |
+|---|---|
+| ![Recall ratings](Evidence/05-recall-ratings.jpeg) | ![Weakest topics](Evidence/06-weakest_topics.jpeg) |
+
+![Ratings Chart](Evidence/07-ratings-chart.png)
+
 ![Recall save confirmation](Evidence/1a-recall-save-confirmation.png)
+
+## Development Process
+
+Building RecallMate involved real debugging. These screenshots document a few errors I ran into and fixed:
+
+| Error | Screenshot |
+|---|---|
+| Package install error | ![Install error](Evidence/Process/01-install-error.jpeg) |
+| GitHub push rejection | ![Push rejection](Evidence/Process/02-push-rejection.jpeg) |
+| Delete confirmation bug | ![Delete bug](Evidence/Process/03-delete-confirmation-error.jpeg) |
+| Syntax/indentation error | ![Syntax error](Evidence/Process/04-syntax-error.jpeg) |
