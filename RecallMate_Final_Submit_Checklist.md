@@ -27,22 +27,22 @@ Built by me, Pratishtha Tripathi. This is everything that must be true before I 
 - [✅] Strengths section: show topics I rated Good or Easy most.
 - [✅] Search or filter past reflections by keyword.
 - [✅] Add a tag/subject to each topic so I can group them.
-- [ ] Export my data to a file (so my notes are not trapped in the app).
-- [ ] Simple chart of my ratings over time.
-- [ ] A session counter: how many focus sessions I have completed.
+- [✅] Export my data to a file (so my notes are not trapped in the app).
+- [✅] Simple chart of my ratings over time.
+- [✅] A session counter: how many focus sessions I have completed.
 
 
 ## PART 4 — TESTING (test like a stranger, not like the builder)
 
 
-- [ ] Fresh start: close the app, reopen, confirm all saved data returns.
-- [ ] Run one real focus session from start to finish.
-- [ ] Save a reflection, refresh, confirm it is still there.
-- [ ] Do a recall attempt, rate it, refresh, confirm the rating is still there.
-- [ ] Delete an answer, refresh, confirm it stays deleted.
-- [ ] Check "Weakest topics" and "What to review today" match my real data.
-- [ ] Click buttons in a weird order (no topic, empty answer) and make sure nothing crashes.
-- [ ] Test a fresh data state (temporarily rename the json files) and confirm the app starts clean without crashing.
+- [✅] Fresh start: close the app, reopen, confirm all saved data returns.
+- [✅] Run one real focus session from start to finish.
+- [✅] Save a reflection, refresh, confirm it is still there.
+- [✅] Do a recall attempt, rate it, refresh, confirm the rating is still there.
+- [✅] Delete an answer, refresh, confirm it stays deleted.
+- [✅] Check "Weakest topics" and "What to review today" match my real data.
+- [✅] Click buttons in a weird order (no topic, empty answer) and make sure nothing crashes.
+- [✅] Test a fresh data state (temporarily rename the json files) and confirm the app starts clean without crashing.
 
 
 ## PART 5 — GIT AND REPO HYGIENE
@@ -51,7 +51,7 @@ Built by me, Pratishtha Tripathi. This is everything that must be true before I 
 - [✅] `git status` shows no personal data files (recall_answers.json and reflections.json must be ignored).
 - [✅] .gitignore still lists venv/, __pycache__/, *.pyc, .env, and .streamlit/secrets.toml.
 - [✅] requirements.txt lists exactly what the app needs (streamlit).
-- [ ] Every file in the repo belongs there; delete any junk files.
+- [] Every file in the repo belongs there; delete any junk files.
 - [ ] Latest changes committed with a clear, honest message.
 - [ ] Everything pushed; the GitHub page matches my laptop.
 - [ ] Open the repo on GitHub and confirm my personal data is NOT visible.

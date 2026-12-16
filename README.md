@@ -4,7 +4,7 @@ A simple study tool that helps me recall what I learn, built with Python and Str
 
 ## What it does
 
-- I open the app and write what I remember about a topic, in my own words.
+- I open the app and I press a button and the app picks one of my saved reflections at random, then asks me to explain it from memory.
 - After I write, I rate how well I recalled it: Again, Hard, Good, or Easy.
 - Each answer is saved with its topic, date, and rating in `recall_answers.json`.
 - A "Past recall answers" section shows everything I have saved so far, oldest first.
@@ -14,6 +14,8 @@ A simple study tool that helps me recall what I learn, built with Python and Str
 - Search past reflections by any word, with a blank box showing all notes.
 - Optional subject tags, with a Subjects section that groups notes by subject.
 - Export all data as one JSON file.
+- A session counter that shows how many focus sessions I have completed.
+- A bar chart showing how my ratings are spread.
 
 ## Why I built it
 
@@ -85,10 +87,10 @@ The app opens in your browser at the address Streamlit prints, usually `http://l
 - `requirements.txt` — what the app needs to run.
 - `progress_log.md` — what I built, day by day.
 - `error_log.md` — the real errors I hit and how I fixed them.
-- `tags.json`— subject tags for reflections(created when you first add one).
-- `stats.json`— completed focus session count
+- `tags.json` — subject tags for reflections (created when you first add one).
+- `stats.json` — completed focus session count (created after your first finished session).
 
-`recall_answers.json` and `reflections.json` are created the first time you save something. They are not in the repo, because they hold personal notes.
+`recall_answers.json`, `tags.json`, `stats.json` and `reflections.json` are created the first time you save something. They are not in the repo, because they hold personal notes.
 
 ## Project status
 
@@ -96,13 +98,18 @@ The app opens in your browser at the address Streamlit prints, usually `http://l
 - Focus timer with start and stop
 - Save reflections to a file
 - Recall practice with self-rating
-- Delete and edit saved answers
+- Edit saved answers, and delete them after a confirmation.
 - Weakest topics
 - Review schedule: Again after 1 day, Hard after 2, Good after 4, Easy after 7
 - Automated tests for the review date and weakest topic logic
+- Search past reflections
+- Optional subject tags, grouped into a Subjects section.
+- Session Counter.
+- Bar chart of my ratings.
+- Export all data as one JSON file.
 
 ### Next
-- Use it for a full week and see whether the review schedule brings topics back at the right time
+- screenshots, a short demo video, and a final read-through of the docs before I call this finished.
 
 ## A note on how this was built
 

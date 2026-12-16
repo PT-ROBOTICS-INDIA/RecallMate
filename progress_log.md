@@ -257,3 +257,22 @@ Day 5 ended with the last three features in place — export, a session counter 
 
 **Next target:** test the whole app the way a new user would, including opening it with no data files at all.
 
+## Day 9 — December 16, 2026
+
+### Testing like a stranger
+
+My next target from Day 5 was to test the whole app the way a new user would. Today I did that.
+
+### What I tested
+
+- Closed and reopened the app: all my data (reflections, answers, session count) came back.
+- Finished a full focus session: the session counter went from 6 to 7, and stayed at 7 after a refresh.
+- Saved an answer rated "Good": the Good bar in the chart grew, and stayed after a refresh.
+- Deleted an answer: it stayed deleted after a refresh.
+- Checked Weakest topics and What to review today against my real ratings.
+- Clicked buttons in the wrong order (no topic, empty answer): the app did not crash.
+- Temporarily renamed my JSON files to test a fresh start: the app opened cleanly with friendly empty messages, no crash. Then I renamed the files back and my data returned.
+
+### Where I stopped
+
+All the features are built and fully tested. What's left is documentation, screenshots, a demo video, and the final commit and push.
