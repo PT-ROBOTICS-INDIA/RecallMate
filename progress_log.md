@@ -261,7 +261,7 @@ Day 5 ended with the last three features in place — export, a session counter 
 
 ### Testing like a stranger
 
-My next target from Day 5 was to test the whole app the way a new user would. Today I did that.
+My next target from Day 8 was to test the whole app the way a new user would. Today I did that.
 
 ### What I tested
 
@@ -273,6 +273,18 @@ My next target from Day 5 was to test the whole app the way a new user would. To
 - Clicked buttons in the wrong order (no topic, empty answer): the app did not crash.
 - Temporarily renamed my JSON files to test a fresh start: the app opened cleanly with friendly empty messages, no crash. Then I renamed the files back and my data returned.
 
+### Final screenshots
+
+- Captured final app screenshots in `Evidence/`, covering the main flows: the timer screen; past reflections with subject tags; recall answers with ratings and dates; weakest topics with the review schedule; and the ratings chart.
+- Added development process screenshots in `Evidence/Process/` for the real errors I faced: a package install error, a GitHub push rejection, a delete-confirmation bug, and a syntax error.
+- Kept the two sets in separate folders so the README screenshots stay clean and the error photos still tell the honest debugging story.
+
+### Documentation and final commits
+
+- Added a "Development Process" section to README, with a table linking each error screenshot with its correct path.
+- Made two focused commits: one for the screenshots, one for the README update. Pushed both to GitHub.
+- Lesson: small, single-purpose commits are easier to review and revert than one large mixed commit.
+
 ### Where I stopped
 
-All the features are built and fully tested. What's left is documentation, screenshots, a demo video, and the final commit and push.
+All the features are built, tested, and documented. Screenshots are in place. What's left is the demo video, the project story, and the final repository check.
