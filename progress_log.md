@@ -12,7 +12,7 @@ I created my project folder at C:\Users\prati\Documents\RecallMate.
 I ran `python -m venv venv` to create a virtual environment, because I want RecallMate's packages separate from the rest of my laptop.
 
 Activating it failed at first with the PowerShell "running scripts is disabled" error. I fixed it by setting the execution policy for the current process only, so nothing on my system changed permanently.
-After that, `.\venv\Scripts\Activate.ps1` worked and I could see (venv) in my prompt.
+After that, `\venv\Scripts\Activate` worked and I could see (venv) in my prompt.
 
 I then started installing Streamlit with `pip install streamlit`.
 The install kept breaking with a NewConnectionError while reaching PyPI.
@@ -23,7 +23,11 @@ I have not installed Streamlit yet. This is where Day 1 ended.
 Environment is ready. Package installation is blocked by a network issue.
 My next action is to retry the install with a longer timeout.
 
-## Day 2 — December 10, 2026
+## Day 2 — December 9, 2026 (Learning day)
+
+I did not write any code today. I watched YouTube videos on Streamlit basics — how buttons, session_state and forms work — because the next day I needed to build the timer, reflections and recall answers. It helped me understand why session_state matters, otherwise everything resets on a refresh.
+
+## Day 3 — December 10, 2026
 
 Today I stopped coding for a while and looked at how I was documenting the project. I realised I had been mixing two different things: real errors, and normal progress. I decided to separate them. `error_log.md` will only hold actual errors, their cause and their fix. `progress_log.md` will hold what I built and what I decided.
 
@@ -57,7 +61,15 @@ My recall list was growing and I had no way to remove an answer I no longer need
 
 Today ended with the recall feature holding real data: answers save with a date, show after a refresh, and can be deleted. My next step is to add a self-rating (Again, Hard, Good, Easy) to each answer so I can see which topics I keep forgetting. I haven't tested that yet—it's the first thing I'll do next time.
 
-## Day 3 — December 13, 2026
+## Day 4 — December 11, 2026 (Learning day)
+
+Today I watched videos on Streamlit widgets — radio buttons versus normal buttons, and how st.form behaves. I did this because I needed to add a rating (Again, Hard, Good, Easy) to each recall answer and save it correctly.
+
+## Day 5 — December 12, 2026 (Learning day)
+
+Today I watched beginner videos on Git and GitHub — how to create a repo, commit and push. My next step was to put the project on GitHub, and it was my first time doing it.
+
+## Day 6 — December 13, 2026
 
 ### Picking up where I stopped
 
@@ -145,7 +157,7 @@ With the code, README and progress log all in step, I committed and pushed every
 
 **Next target:** write small automated tests for the review-date and weakest-topic logic, so a mistake gets caught by a test instead of only by me clicking around.
 
-## Day 4 — December 14, 2026
+## Day 7 — December 14, 2026
 
 ### The schedule came back on its own
 
@@ -171,7 +183,7 @@ I fixed all three, and added one line about why I started writing tests. Then I 
 
 Today ended with the review logic in its own file and a test file that checks it. The next step is to look at the app the way a new user would, and fix what feels unfinished.
 
-## Day 5 — December 15, 2026
+## Day 8 — December 15, 2026
 
 ### Making delete safer
 
