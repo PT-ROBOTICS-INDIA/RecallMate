@@ -280,7 +280,25 @@ I added a flag called clear_recall_box and a fixed key for the box. After every 
 My first attempt changed the box's key after every save instead. That looked correct but the old text still stayed, so I dropped it and went with clearing the value directly.
 
 Status: Fixed.
+
 What I learned: Changing a widget's key is not the same as clearing its value. If I want an empty box, I should set the value myself, before the box is drawn.
+
+## Error 16 — pytest command was not recognised
+
+Date: December 18, 2026
+Where: Running test_recall_logic.py
+
+What I saw:
+The terminal did not recognise the `pytest` command, so the tests did not run.
+
+Why it happened:
+I had installed pytest earlier, but not inside this project's virtual environment. The terminal was using the venv, where pytest was not available, so it did not recognise the command.
+
+What I did:
+I activated the project's virtual environment and installed pytest inside it with `pip install pytest`. Then I ran `pytest test_recall_logic.py` again, and the tests ran and passed.
+
+Status: Fixed.
+What I learned: A package being installed somewhere on my laptop does not mean it is available in the environment I am using. pytest has to be installed inside the same venv where the tests run.
 
 ## What I want to remember for next time
 

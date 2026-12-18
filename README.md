@@ -193,3 +193,5 @@ Building RecallMate involved real debugging. These screenshots document a few er
 | GitHub push rejection | ![Push rejection](Evidence/Process/02-push-rejection.jpeg) |
 | Delete confirmation bug | ![Delete bug](Evidence/Process/03-delete-confirmation-error.jpeg) |
 | Syntax/indentation error | ![Syntax error](Evidence/Process/04-syntax-error.jpeg) |
+| pytest command not recognised | ![pytest command not recognised](Evidence/Process/05-pytest-not-recognised-error.png) |
+| Test run result | ![Test run result](Evidence/Process/06-test-suite-passing.png) |

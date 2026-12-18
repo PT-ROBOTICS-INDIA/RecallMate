@@ -253,7 +253,7 @@ This is Error 15 in my error log. What I learned is that changing a widget's key
 
 ### Where I stopped
 
-Day 5 ended with the last three features in place — export, a session counter and a ratings chart — plus a cleaner recall flow that starts with an empty box every time.
+Day 8 ended with the last three features in place — export, a session counter and a ratings chart — plus a cleaner recall flow that starts with an empty box every time.
 
 **Next target:** test the whole app the way a new user would, including opening it with no data files at all.
 
@@ -275,7 +275,7 @@ My next target from Day 8 was to test the whole app the way a new user would. To
 
 ### Final screenshots
 
-- Captured final app screenshots in `Evidence/`, covering the main flows: the timer screen; past reflections with subject tags; recall answers with ratings and dates; weakest topics with the review schedule; and the ratings chart.
+- Captured final app screenshots in `Evidence/`, covering the main flows: the timer screen; past reflections with subject tags; recall answers with ratings and dates; weakest topics with the review schedule; and the ratings chart and added to the README.
 - Added development process screenshots in `Evidence/Process/` for the real errors I faced: a package install error, a GitHub push rejection, a delete-confirmation bug, and a syntax error.
 - Kept the two sets in separate folders so the README screenshots stay clean and the error photos still tell the honest debugging story.
 
@@ -288,3 +288,31 @@ My next target from Day 8 was to test the whole app the way a new user would. To
 ### Where I stopped
 
 All the features are built, tested, and documented. Screenshots are in place. What's left is the demo video, the project story, and the final repository check.
+
+## Day 10 — December 17, 2026 (Learning day)
+
+### Learning about demo videos
+
+Today I did not make any code changes or record the demo. I only watched and read free online resources about how to create a project demo video.
+
+I did this as preparation for the RecallMate demo. The next step is to plan and record the actual demo video.
+
+## Day 11 — December 18, 2026
+
+### Improving the README
+
+Today I updated the README so it explains the project more clearly. I worked on four sections: What it does, Testing, Project status, and How to run. I also checked the README in Markdown preview to make sure the screenshots and formatting were showing correctly.
+
+### Test evidence
+
+I ran the tests for the recall logic and they passed. Before that, the `pytest` command was not recognised, so I tried again until the tests ran successfully. I added the pytest error screenshot and the test-result screenshot to the Development Process table in the README, using the files in `Evidence/Process/`.
+
+### Repository details
+
+I set the GitHub repository description and topics so the project is easier to find and understand. I also committed and pushed the README and test evidence changes to GitHub.
+
+### Where I stopped
+
+The README, test evidence and repository details are updated and pushed. The documentation now matches what the app actually does, and the test screenshots are linked in the Development Process section.
+
+**Next target:** plan and record the RecallMate demo video, and do a final check of the GitHub repository.
