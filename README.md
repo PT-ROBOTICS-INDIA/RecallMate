@@ -4,18 +4,29 @@ A simple study tool that helps me recall what I learn, built with Python and Str
 
 ## What it does
 
-- I open the app and I press a button and the app picks one of my saved reflections at random, then asks me to explain it from memory.
-- After I write, I rate how well I recalled it: Again, Hard, Good, or Easy.
-- Each answer is saved with its topic, date, and rating in `recall_answers.json`.
-- A "Past recall answers" section shows everything I have saved so far, oldest first.
-- Answers saved before the rating feature existed show "not rated" instead of a fake score.
-- It also runs a 25-minute focus session, saves a reflection after each one, shows my weakest topics, and tells me what is due for review today.
-- Asks for confirmation before deleting a saved recall answer.
-- Search past reflections by any word, with a blank box showing all notes.
-- Optional subject tags, with a Subjects section that groups notes by subject.
-- Export all data as one JSON file.
-- A session counter that shows how many focus sessions I have completed.
-- A bar chart showing how my ratings are spread.
+## What it does
+
+### Focus and reflection
+- A 25-minute focus timer with start and stop
+- Saves a reflection after each session
+- Optional subject tags, grouped into a Subjects section
+- Search past reflections by any word
+
+### Recall practice
+- The app picks one of my saved reflections at random and asks me to explain it from memory
+- I rate how well I recalled it: Again, Hard, Good, or Easy
+- Each answer is saved with its topic, date, and rating
+- Answers saved before the rating feature existed show "not rated"
+- Edit saved answers, and delete them after a confirmation
+
+### Progress and review
+- Weakest topics, based on Again and Hard ratings
+- A review schedule: Again after 1 day, Hard after 2, Good after 4, Easy after 7
+- A session counter showing completed focus sessions
+- A bar chart showing how my ratings are spread
+
+### Data
+- All data can be exported as one JSON file
 
 ## Why I built it
 
@@ -91,6 +102,23 @@ The app opens in your browser at the address Streamlit prints, usually `http://l
 - `stats.json` — completed focus session count (created after your first finished session).
 
 `recall_answers.json`, `tags.json`, `stats.json` and `reflections.json` are created the first time you save something. They are not in the repo, because they hold personal notes.
+
+## Testing
+
+The review-date logic and the weakest-topic logic live in `recall_logic.py`, separate from the Streamlit interface, so they can be tested without clicking through the app.
+
+`test_recall_logic.py` checks:
+
+- The next review date for each rating (Again: 1 day, Hard: 2 days, Good: 4 days, Easy: 7 days)
+- Which topics count as weakest, based on how often they were rated Again or Hard
+- Edge cases, such as a topic with only one rating, or a topic with no ratings at all
+
+Run the tests with:
+
+```pytest test_recall_logic.py```
+
+I wrote these tests after the review schedule started working, because clicking through the app cannot catch a mistake that only appears on a later day.
+
 
 ## Project status
 
