@@ -117,23 +117,35 @@ I kept two logs while building this. `progress_log.md` records what I finished e
 
 ## Screenshots
 
+### Home screen and focus timer
+
 ![RecallMate home screen and focus timer](Evidence/00-app-full-screen.png)
 
-| Focus Timer | Subjects |
-|---|---|
-| ![Focus timer](Evidence/01-home-timer.png) | ![Subjects](Evidence/02-subjects.jpeg) |
+### Focus timer
 
-| Saved Reflection | Reflections Search |
-|---|---|
-| ![Saved reflection](Evidence/03-calculus-reflection.png) | ![Search](Evidence/04-reflections-search.jpeg) |
+![Focus timer](Evidence/01-home-timer.png)
 
-| Recall Answers & Ratings | Weakest Topics |
-|---|---|
-| ![Recall ratings](Evidence/05-recall-ratings.jpeg) | ![Weakest topics](Evidence/06-weakest_topics.jpeg) |
-
-![Ratings Chart](Evidence/07-ratings-chart.png)
+### Recall save confirmation
 
 ![Recall save confirmation](Evidence/1a-recall-save-confirmation.png)
+
+### Subjects and saved reflection
+
+| Subjects | Saved reflection |
+|---|---|
+| ![Subjects](Evidence/02-subjects.jpeg) | ![Saved reflection](Evidence/03-calculus-reflection.png) |
+
+### Search and ratings
+
+| Reflections search | Recall answers and ratings |
+|---|---|
+| ![Reflections search](Evidence/04-reflections-search.jpeg) | ![Recall answers and ratings](Evidence/05-recall-ratings.jpeg) |
+
+### Weakest topics and ratings chart
+
+| Weakest topics | Ratings chart |
+|---|---|
+| ![Weakest topics](Evidence/06-weakest_topics.jpeg) | ![Ratings chart](Evidence/07-ratings-chart.png) |
 
 ## Development Process
 
