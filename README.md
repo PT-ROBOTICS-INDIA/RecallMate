@@ -4,8 +4,6 @@ A simple study tool that helps me recall what I learn, built with Python and Str
 
 ## What it does
 
-## What it does
-
 ### Focus and reflection
 - A 25-minute focus timer with start and stop
 - Saves a reflection after each session
@@ -63,8 +61,15 @@ python -m venv venv
 
 3. Activate it:
 
+On Windows:
+
 ```
 venv\Scripts\activate
+```
+On macOS or Linux
+
+```
+source venv/bin/activate
 ```
 
 If PowerShell blocks the script with a "running scripts is disabled" error, run this once in the same window and try again. It only affects that window, not your whole system:
@@ -115,10 +120,11 @@ The review-date logic and the weakest-topic logic live in `recall_logic.py`, sep
 
 Run the tests with:
 
-```pytest test_recall_logic.py```
+```
+pytest test_recall_logic.py
+```
 
 I wrote these tests after the review schedule started working, because clicking through the app cannot catch a mistake that only appears on a later day.
-
 
 ## Project status
 
@@ -126,18 +132,20 @@ I wrote these tests after the review schedule started working, because clicking 
 - Focus timer with start and stop
 - Save reflections to a file
 - Recall practice with self-rating
-- Edit saved answers, and delete them after a confirmation.
+- Edit saved answers, and delete them after a confirmation
 - Weakest topics
 - Review schedule: Again after 1 day, Hard after 2, Good after 4, Easy after 7
 - Automated tests for the review date and weakest topic logic
 - Search past reflections
-- Optional subject tags, grouped into a Subjects section.
-- Session Counter.
-- Bar chart of my ratings.
-- Export all data as one JSON file.
+- Optional subject tags, grouped into a Subjects section
+- Session Counter
+- Bar chart of my ratings
+- Export all data as one JSON file
+- Screenshots and development process documentation
 
 ### Next
-- screenshots, a short demo video, and a final read-through of the docs before I call this finished.
+- Record and upload a short demo video
+- Final read-through of docs
 
 ## A note on how this was built
 
