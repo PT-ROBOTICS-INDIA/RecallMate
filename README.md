@@ -133,24 +133,6 @@ I kept two logs while building this. `progress_log.md` records what I finished e
 
 ![Ratings Chart](Evidence/07-ratings-chart.png)
 
-![Recall save confirmation](Evidence/1a-recall-save-confirmation.png)## Screenshots
-
-![RecallMate home screen and focus timer](Evidence/00-app-full-screen.png)
-
-| Focus Timer | Subjects |
-|---|---|
-| ![Focus timer](Evidence/01-home-timer.png) | ![Subjects](Evidence/02-subjects.jpeg) |
-
-| Saved Reflection | Reflections Search |
-|---|---|
-| ![Saved reflection](Evidence/03-calculus-reflection.png) | ![Search](Evidence/04-reflections-search.jpeg) |
-
-| Recall Answers & Ratings | Weakest Topics |
-|---|---|
-| ![Recall ratings](Evidence/05-recall-ratings.jpeg) | ![Weakest topics](Evidence/06-weakest_topics.jpeg) |
-
-![Ratings Chart](Evidence/07-ratings-chart.png)
-
 ![Recall save confirmation](Evidence/1a-recall-save-confirmation.png)
 
 ## Development Process
